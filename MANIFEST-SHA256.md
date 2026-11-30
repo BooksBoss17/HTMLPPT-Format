@@ -15,3 +15,7 @@ Before the initial commit, `SPECIFICATION.md` received minor corrections during 
 - `publish/examples/LICENSE` — SHA-256 `d180757937b4302dfbb39cdf74caa34ff1e74f2b26d5a8c88581f3465d91dbbc`
 - `publish/examples/README.md` — SHA-256 `1363f9a254da6d6e2d2b7d50c5fd58106297d830cafdf79d6c4205ff97e43cef`
 - `publish/examples/minimal-deck.json` — SHA-256 `f96b2dad074eae6f0e295c67a9b8a3d970bdd5aff7800854cf6408435d609b99`
+
+## Post-publication update
+
+`DEFENSIVE-PUBLICATION-RECORD.md` was updated after the v1.0.0-draft.1 release to record the publication evidence; in the maintenance commit it hashes to `136df14805f0cb15eb23937cbfafca2296d9909e75c52a43d19afb150e63f0ba`. The hashes above identify the files of the initial publication commit `6573a35bb889dc8b4c35afbc14b1f2d08fe1cca7` (tag `v1.0.0-draft.1`).

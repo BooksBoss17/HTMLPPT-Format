@@ -55,19 +55,20 @@ The timestamps above are recorded in UTC. China Standard Time is UTC+8.
 
 ## 4. New specification publication event
 
-Complete this section only after the new HTMLPPT format repository has been made public and its draft release has been published.
+Completed after the HTMLPPT format repository was made public and its draft release was published.
 
-- Public repository URL: `PENDING`
-- First public commit SHA: `PENDING`
-- Commit timestamp (UTC): `PENDING`
-- Draft release tag: `PENDING`
-- Release URL: `PENDING`
-- Release publication timestamp (UTC): `PENDING`
-- DOI / archival identifier: `PENDING`
-- SHA-256 of the released source archive: `PENDING`
-- SHA-256 of the specification file: `PENDING`
+- Public repository URL: <https://github.com/BooksBoss17/HTMLPPT-Format>
+- Repository visibility at publication: Public (GitHub API reported `private: false`, `visibility: public`)
+- First public commit SHA: `6573a35bb889dc8b4c35afbc14b1f2d08fe1cca7`
+- Commit timestamp (UTC): 2026-11-30T15:36:38Z — Git committer date. The repository was created at 2026-11-30T15:36:53Z and the push completed at 2026-11-30T15:37:05Z per the GitHub API, so public accessibility of this commit is evidenced from the push time, not from the Git object timestamp.
+- Draft release tag: `v1.0.0-draft.1`
+- Release URL: <https://github.com/BooksBoss17/HTMLPPT-Format/releases/tag/v1.0.0-draft.1>
+- Release publication timestamp (UTC): 2026-11-30T15:37:26Z (GitHub API `published_at`)
+- DOI / archival identifier: not yet obtained. Zenodo archival requires user account authorization, which was not available in the publishing environment; this field remains open until a DOI is issued.
+- SHA-256 of the released source archive: `f8e59b633a2e6a48088812a48a90ab89e46e3d95073c60bd823c7bed7a3f5364` (GitHub-generated tar.gz source archive of the tag, identical across two downloads on 2026-11-30)
+- SHA-256 of the specification file: `8c15f5a8fbc9898f5d3850718b35450e3138080349c3791e1234387c911aabe3` (`SPECIFICATION.md` at tag `v1.0.0-draft.1`)
 
-Do not replace `PENDING` with estimates or with the repository creation timestamp unless the relevant evidence supports that exact statement.
+Evidence for this section was obtained from the GitHub REST API at the time of publication. The repository creation timestamp is not used as proof of first public accessibility; the push timestamp and the release `published_at` value are recorded as the accessibility evidence. No public accessibility of the HTMLPPT-Format repository earlier than the recorded push time is claimed.
 
 ## 5. Evidence preservation procedure
 
