@@ -1,0 +1,48 @@
+{
+  "deck": {
+    "format": "classpage/1",
+    "title": "Minimal HTMLPPT Example",
+    "width": 960,
+    "height": 540,
+    "theme": {
+      "accent": "#177866",
+      "paper": "#FAF8F0"
+    },
+    "slides": {
+      "p1": {
+        "title": "First page",
+        "notes": "",
+        "background": "#FAF8F0",
+        "reference": "",
+        "backdrop": "",
+        "transition": "fade",
+        "order": [
+          "title"
+        ],
+        "elements": {
+          "title": {
+            "type": "text",
+            "name": "Title",
+            "text": "Hello, HTMLPPT",
+            "x": 80,
+            "y": 80,
+            "w": 600,
+            "h": 100,
+            "rotation": 0,
+            "size": 48,
+            "color": "#192D31",
+            "fill": "transparent",
+            "align": "left",
+            "bold": false,
+            "font": "system-ui"
+          }
+        },
+        "steps": []
+      }
+    },
+    "order": [
+      "p1"
+    ]
+  },
+  "assets": {}
+}
