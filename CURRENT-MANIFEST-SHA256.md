@@ -17,3 +17,7 @@ Computed for release `v1.0.0-draft.2` (UTC): 2026-12-01T04:41:47Z
 - `examples/README.md` — SHA-256 `1363f9a254da6d6e2d2b7d50c5fd58106297d830cafdf79d6c4205ff97e43cef`
 - `examples/minimal-deck.json` — SHA-256 `f96b2dad074eae6f0e295c67a9b8a3d970bdd5aff7800854cf6408435d609b99`
 
+
+## Post-release update (v1.0.0-draft.2 evidence)
+
+Updated (UTC): 2026-12-01T04:44:11Z. After the v1.0.0-draft.2 release was published (GitHub API `published_at`: 2026-12-01T04:43:20Z), `DEFENSIVE-PUBLICATION-RECORD.md` was updated to record the release evidence. Its hash in this maintenance commit is `7285c04d3bf087914b560dda0ebe0e057679684813fdbb016c9d96bc91bdcda4`. All other files listed above are unchanged since the v1.0.0-draft.2 publication commit `32f3f616ae93bd456442ec05057ba6cad4d69545`; the hashes above still identify the bytes of those files as published in tag `v1.0.0-draft.2`.

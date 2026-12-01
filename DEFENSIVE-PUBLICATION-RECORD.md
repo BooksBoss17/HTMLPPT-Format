@@ -70,6 +70,22 @@ Completed after the HTMLPPT format repository was made public and its draft rele
 
 Evidence for this section was obtained from the GitHub REST API at the time of publication. The repository creation timestamp is not used as proof of first public accessibility; the push timestamp and the release `published_at` value are recorded as the accessibility evidence. No public accessibility of the HTMLPPT-Format repository earlier than the recorded push time is claimed.
 
+### 4.1 Second publication event — v1.0.0-draft.2 (administrative maintenance)
+
+This release is a documentation and repository-governance update. The `classpage/1` data model is unchanged; `SPECIFICATION.md` is byte-identical to the first publication.
+
+- Release tag: `v1.0.0-draft.2`
+- Release URL: <https://github.com/BooksBoss17/HTMLPPT-Format/releases/tag/v1.0.0-draft.2>
+- Content commit SHA: `32f3f616ae93bd456442ec05057ba6cad4d69545`
+- Commit timestamp (UTC): 2026-12-01T04:42:00Z — Git committer date; the push completed at 2026-12-01T04:42:44Z per the GitHub API, so public accessibility of this commit is evidenced from the push time, not from the Git object timestamp.
+- Release publication timestamp (UTC): 2026-12-01T04:43:20Z (GitHub API `published_at`)
+- Release immutable status: `true` (repository-level release immutability was enabled on 2026-12-01; GitHub applies it to releases published after enabling, not retroactively)
+- SHA-256 of the released source archive: `779181442000b50ddf6c28d7c8a15e3ce98ead18ad3d2833487201522c4e02ea` (GitHub-generated tar.gz source archive of the tag, identical across three downloads on 2026-12-01)
+- SHA-256 of the specification file: `8c15f5a8fbc9898f5d3850718b35450e3138080349c3791e1234387c911aabe3` (unchanged from the first publication)
+- DOI / archival identifier: not yet obtained; Zenodo archiving still requires user account authorization.
+
+Repository protections in force as of this release: a ruleset blocks deletion and non-fast-forward updates of `refs/heads/main`; a ruleset blocks updates and deletion of existing `refs/tags/v*` (new version tags may still be created). The v1.0.0-draft.1 release predates the immutability setting and remains mutable per GitHub's non-retroactive behavior; its tag is protected by the version-tag ruleset.
+
 ## 5. Evidence preservation procedure
 
 For each published version, preserve:
