@@ -9,6 +9,8 @@ This repository publishes an implementation-derived specification so that indepe
 > **Status: Draft 1.0 — implementation-derived, not yet a ratified industry standard.**
 >
 > The specification describes the current Keye `classpage/1` implementation. Independent interoperability has not yet been certified. See [CONFORMANCE.md](CONFORMANCE.md).
+>
+> Current repository release: `v1.0.0-draft.2` (administrative maintenance). The technical content of `SPECIFICATION.md` is unchanged since `v1.0.0-draft.1`; this release does not alter the `classpage/1` data model.
 
 ## Goals
 
@@ -45,10 +47,10 @@ The format identifier remains `classpage/1` for compatibility. The specification
 
 ## Licensing
 
-- Specification prose: **CC BY 4.0**.
-- Example payloads and test fixtures in `examples/`: **CC0 1.0**.
-- Keye application source code remains separately licensed under **AGPL-3.0-only** in the Keye repository.
-- The documentation licenses do not themselves grant patent rights. No signed HTMLPPT patent non-assertion instrument is included in this public draft.
+- The specification prose and documentation in this repository (`README.md`, `README.zh-CN.md`, `SPECIFICATION.md`, `OPEN-FORMAT-POLICY.md`, `CONFORMANCE.md`, `SOURCES.md`, `DEFENSIVE-PUBLICATION-RECORD.md`, `MANIFEST-SHA256.md`, `CURRENT-MANIFEST-SHA256.md`, and `LICENSE`) are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. The root `LICENSE` file contains the complete standard legal text of CC BY 4.0.
+- Example payloads and test fixtures in `examples/` are dedicated to the public domain under **CC0 1.0 Universal**; see `examples/LICENSE`.
+- Keye application source code remains separately licensed under **AGPL-3.0-only** in the Keye repository and is not covered by this repository's documentation licenses.
+- The documentation licenses govern copyright in the documentation only. They do not themselves grant patent rights or trademark rights, and they are not a patent non-assertion commitment. No signed HTMLPPT patent non-assertion instrument is included in this public draft.
 
 Independent software may implement the format under a license chosen by its author. Implementing the format does not, by itself, require copying or linking Keye source code.
 

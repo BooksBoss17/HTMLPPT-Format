@@ -9,6 +9,8 @@ HTMLPPT 是当前由 Keye 实现的单文件 HTML 演示文稿格式的对外名
 > **状态：Draft 1.0（草案）——基于现有实现整理，尚非经标准组织批准的行业标准。**
 >
 > 本规范描述当前 Keye `classpage/1` 实现。尚未完成独立实现的互操作认证，见 [CONFORMANCE.md](CONFORMANCE.md)。
+>
+> 当前仓库版本：`v1.0.0-draft.2`（行政维护版本）。`SPECIFICATION.md` 的技术内容自 `v1.0.0-draft.1` 以来未改变；本版本不改动 `classpage/1` 数据模型。
 
 ## 目标
 
@@ -36,10 +38,10 @@ Keye 是参考实现，不是格式运行所必需的软件或服务。源码仓
 
 ## 许可
 
-- 规范文档：CC BY 4.0。
-- `examples/` 中的示例数据与测试样例：CC0 1.0。
-- Keye 应用源代码仍由 Keye 仓库中的 AGPL-3.0-only 许可管理。
-- 文档许可本身不授予专利权。本草案没有附带已签署的 HTMLPPT 专利不主张协议。
+- 本仓库中的规范文档与说明文件（`README.md`、`README.zh-CN.md`、`SPECIFICATION.md`、`OPEN-FORMAT-POLICY.md`、`CONFORMANCE.md`、`SOURCES.md`、`DEFENSIVE-PUBLICATION-RECORD.md`、`MANIFEST-SHA256.md`、`CURRENT-MANIFEST-SHA256.md` 与 `LICENSE`）采用 **知识共享署名 4.0 国际许可协议（CC BY 4.0）**。根目录 `LICENSE` 文件包含 CC BY 4.0 的完整标准法律文本。
+- `examples/` 中的示例数据与测试样例以 **CC0 1.0 通用** 公共领域贡献发布，见 `examples/LICENSE`。
+- Keye 应用源代码仍由 Keye 仓库中的 AGPL-3.0-only 许可管理，不受本仓库文档许可约束。
+- 文档许可仅覆盖文档的著作权。文档许可本身不授予专利权或商标权，也不构成专利不主张承诺。本草案没有附带已签署的 HTMLPPT 专利不主张协议。
 
 第三方可以自行选择独立软件的许可证。仅仅实现该格式，并不要求复制或链接 Keye 源代码。
 

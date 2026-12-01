@@ -4,6 +4,10 @@ Hashes cover the public files of the initial publication commit; this manifest d
 
 Before the initial commit, `SPECIFICATION.md` received minor corrections during verification against the Keye source: deck title-length wording, the text animation unit identifier `char`, and the custom-path trailing `E` end-marker.
 
+## Path note (added 2026-12-01)
+
+The `publish/` prefix in the entries below reflects the internal directory layout of the original handoff package used to prepare the first publication. In this GitHub repository the files are stored at the repository root (for example, `SPECIFICATION.md`, `examples/minimal-deck.json`); there is no `publish/` directory in the repository. The hashes below record the byte content of the first-publication files, which is independent of the directory layout. For a hash manifest that uses repository-relative paths, see `CURRENT-MANIFEST-SHA256.md`.
+
 - `publish/CONFORMANCE.md` — SHA-256 `194a5e691a1d20214a00efe16b130e1ae26967bbfac0f7414c19055cc35ac688`
 - `publish/DEFENSIVE-PUBLICATION-RECORD.md` — SHA-256 `104ff7ab59b77023d307c5e0df216c77088ebb046a95a8fcdebb6bafa2589aad`
 - `publish/LICENSE` — SHA-256 `c59af75ca0defd28978915093686d0eafb728d3b4a98c58b7b96d004080c464b`
