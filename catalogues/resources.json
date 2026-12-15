@@ -1,0 +1,64 @@
+{
+  "source": "https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/resource_manifest.json",
+  "sourceSHA256": "61c0642d90466bb153453be2677619a2731264909d7668d36eae2a33ee1f3cc4",
+  "libraries": {
+    "three@0.160.0": {
+      "needs": [],
+      "asset": "b3a5bd260f0e2a1df920f522dad19ad1db258e48b0dde58f9cd33828d135e3e1",
+      "bytes": 177748,
+      "decodedBytes": 664951,
+      "encoding": "gzip",
+      "api": "THREE",
+      "license": "MIT"
+    },
+    "orbit-controls@0.160.0": {
+      "needs": [
+        "three@0.160.0"
+      ],
+      "asset": "c9262b6193f1092e49a086d6ea619af532b7143a651454f600db4af11614dd08",
+      "bytes": 4724,
+      "decodedBytes": 14454,
+      "encoding": "gzip",
+      "api": "THREE.OrbitControls",
+      "license": "MIT"
+    },
+    "gltf-loader@0.160.0": {
+      "needs": [
+        "three@0.160.0"
+      ],
+      "asset": "2d98ac6f60a5924e8d1957fb4afee0afaa467646fdd760ddc0a8cb5869e28f32",
+      "bytes": 15060,
+      "decodedBytes": 48075,
+      "encoding": "gzip",
+      "api": "THREE.GLTFLoader",
+      "license": "MIT"
+    },
+    "echarts@6.0.0": {
+      "needs": [],
+      "asset": "b74fa9620f0b76c4f57aeab081056f6c962046fe76b75ace88a8b305195a9d68",
+      "bytes": 382347,
+      "decodedBytes": 1134669,
+      "encoding": "gzip",
+      "api": "echarts",
+      "license": "Apache-2.0"
+    },
+    "d3@7.9.0": {
+      "needs": [],
+      "asset": "83812f92b542d50d8b494084cdf7ae257a3db3df55c4d856b01b49616861e8ff",
+      "bytes": 98897,
+      "decodedBytes": 293175,
+      "encoding": "gzip",
+      "api": "d3",
+      "license": "ISC"
+    },
+    "matter-js@0.20.0": {
+      "needs": [],
+      "asset": "72465c9b206b0aff60817117932a5631dff2469170b0adf6624a606fda011f72",
+      "bytes": 27767,
+      "decodedBytes": 84602,
+      "encoding": "gzip",
+      "api": "Matter",
+      "license": "MIT"
+    }
+  }
+}

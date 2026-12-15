@@ -1,123 +1,91 @@
 # HTMLPPT Open Format Specification 1.0
 
-**Status:** Draft 1.0 (implementation-derived)  
-**Date prepared:** 2026-11-30  
-**Current format identifier:** `classpage/1`  
-**File extensions:** `.htmlppt` and `.html`  
-**Reference implementation:** <https://github.com/BooksBoss17/Keye>
+**Technical draft 3** · 15 December 2026 · [Keye 1.22.7 reference snapshot](https://github.com/BooksBoss17/Keye/tree/44d6ba496ca86acd4d768334f85a822083803edf)
 
 ## 1. Scope and terminology
 
-This document describes the single-file HTML presentation format currently implemented by Keye. It is intended to make independent implementations possible.
+HTMLPPT stores an editable presentation and a player in one HTML file. A reader can recover the complete presentation model without running the player. A player can run locally with the assets in the same file. The extension `.htmlppt` supports application association. Use `.html` for ordinary browser opening. Both carry the same bytes.
 
-The words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, and **MAY** express requirements or recommendations in this draft. They do not imply approval by a standards organization.
+**MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and **MAY** indicate requirements, prohibitions, recommendations and options within this draft. Sections 2–11 and the linked chapters specify the interchange profile. Clearly marked reference behavior, tool limits and examples are informative. The prose governs where the schemas cannot express a rule. [Conformance](CONFORMANCE.md) separates claims for readers, players, writers and editors.
 
-The file extension `.htmlppt` is a convenient association for an editable presentation file. The same container structure may also be saved with the `.html` extension for browser playback. The extension does not change the internal format identifier.
+### 1.1 Choose the document generation
 
-The current document model uses the string `classpage/1` in the deck's `format` property. Implementations MUST NOT silently replace this identifier with a different value when reading or writing this version.
+| `deck.format` | Condition at write time | Schema for the complete JSON payload |
+|---|---|---|
+| `classpage/1` | No component has a `dependencies` member | [Generation 1](schemas/classpage-1.schema.json) |
+| `classpage/2` | One or more components reference locked offline libraries | [Generation 2](schemas/classpage-2.schema.json) |
+
+The generation MUST match this table. A writer MUST omit empty dependency arrays. Only a component can carry dependencies. Adding the first lock selects `classpage/2`. Removing the last lock returns the next export to `classpage/1`. A reader MUST report an unknown generation or a generation mismatch before editing. It MUST NOT guess a version from a file name, a library string inside HTML or the presence of a binary asset.
+
+Either generation can carry web pages, interactive HTML, diagrams, rich text, equations, ink, boards and import metadata. A generation check alone gives no assurance that a player renders every feature. `v1.0.0-draft.3` identifies this publication. It never appears in `deck.format`.
 
 ## 2. Container structure
 
-An exported presentation is a UTF-8 HTML document containing:
+An exchange file MUST be a UTF-8 HTML document with one inline data element of the following form, a presentation surface and a local player with its styles and code. The abbreviated snippet shows placement. See [minimal.htmlppt](examples/minimal.htmlppt) for a complete file.
 
-1. A JSON data block in a `<script>` element whose `type` is `application/json` and whose `id` is `classpage-data`.
-2. An inline player presentation surface.
-3. Inline player styles and JavaScript runtime code.
-
-The JSON block is the authoritative presentation data. Its top-level value is an object with two members:
-
-```json
-{
-  "deck": { "...": "presentation document" },
-  "assets": { "...": "embedded assets" }
-}
+```html
+<script id="classpage-data" type="application/json">
+{"deck": { "format": "classpage/1", "...": "..." }, "assets": {}}
+</script>
 ```
 
-`deck` contains the presentation model. `assets` maps SHA-256 identifiers to data URLs.
+The JSON object contains the required `deck` and `assets` maps. The data element MUST have a unique ID, MUST NOT use `src` and MUST contain a single JSON object. Object names must be unique within each object. Numeric values must be finite. Writers MUST prevent data from closing the script. Keye writes `<`, `>` and `&` as `\u003c`, `\u003e` and `\u0026` in JSON. HTML entities in script text would change the payload.
 
-The Keye exporter escapes `<`, `>`, and `&` in the serialized JSON as Unicode escapes before embedding it in HTML. Writers SHOULD apply equivalent safe serialization so that data cannot terminate the JSON script element unexpectedly.
-
-A reader that only needs to inspect or import a presentation SHOULD parse the `classpage-data` JSON block without executing unrelated scripts in the HTML document. Opening the exported HTML in a browser is different: the embedded player runtime is executed to provide playback.
+An importing reader MUST parse that element as inert data, without executing wrapper scripts or components. It MUST use the JSON as the source of truth. A payload-only `.json` file is useful for tooling. Browser playback requires a wrapper and a player. Ordinary HTML without the data element can be imported as content through [webPage](specifications/assets.md).
 
 ## 3. Asset model
 
-### 3.1 Asset identifiers
+Each key in `assets` MUST equal the 64 lowercase hexadecimal digits of SHA-256 over the original bytes after base64 decoding. Store the bytes once as `data:<media-type>;base64,<base64-data>`. Every non-empty reference MUST resolve inside this file. A reader checking portability MUST verify the digest and MUST NOT fill missing assets from a cache, companion folder or network request.
 
-An asset identifier is the lowercase hexadecimal SHA-256 digest of the raw asset bytes, exactly 64 hexadecimal characters.
-
-The digest is calculated over the decoded bytes, not over the textual data URL.
-
-### 3.2 Asset map
-
-Each value in `assets` is a data URL in the form:
-
-`data:<media-type>;base64,<base64-data>`
-
-The current Keye implementation accepts these media types:
-
-- `image/png`
-- `image/jpeg`
-- `image/webp`
-- `image/gif`
-- `video/mp4`
-- `video/webm`
-- `audio/mpeg`
-- `audio/wav`
-- `audio/ogg`
-
-A reader SHOULD verify that the SHA-256 digest of the decoded bytes matches the asset-map key. A writer MUST use the digest of the exact bytes it embeds.
-
-A deck may refer to assets through page `reference` or `backdrop` fields and object `asset` or `poster` fields. Every non-empty reference MUST resolve to an entry in `assets`.
-
-The current Keye store limits an individual asset to 256 MiB. This is an implementation limit for the current reference implementation, not a promise that every future implementation must use the same resource ceiling.
+[Assets and web pages](specifications/assets.md) defines the media types, reference locations and byte boundaries. [Offline libraries](specifications/offline-libraries.md) defines the additional identity, order and integrity checks for executable libraries.
 
 ## 4. Deck object
 
-The `deck` object contains:
+These fields define a deck.
 
 | Member | Type | Requirement | Meaning |
 |---|---|---|---|
-| `format` | string | Required; value `classpage/1` | Format identifier |
-| `title` | string | Required; at most 160 characters, non-empty after trimming | Presentation title |
-| `width` | number | Required; 20–10000 | Logical canvas width |
-| `height` | number | Required; 20–10000 | Logical canvas height |
+| `format` | string | Required, see `deck.format` in section 1.1 | Format identifier |
+| `title` | string | Required, at most 160 characters, non-empty after trimming | Presentation title |
+| `width` | number | Required, 20–10000 | Logical canvas width |
+| `height` | number | Required, 20–10000 | Logical canvas height |
 | `theme` | object | Required | Theme colors |
-| `slides` | object | Required; 1–2000 pages | Page map keyed by stable page IDs |
-| `order` | array of strings | Required | Page order; MUST contain each page ID exactly once |
+| `slides` | object | Required, 1–2000 pages | Page map keyed by stable page IDs |
+| `order` | array of strings | Required | Page order, MUST contain each page ID exactly once |
+| `boards` | array | Optional, 0–2000 | [Saved writing surfaces](specifications/ink-and-boards.md) |
+| `pptFonts` | array | Optional, 0–24 | [Embedded font faces](specifications/ppt-extensions.md) |
 
-`theme` contains:
-
-- `accent`: six-digit hexadecimal color, e.g. `#177866`.
-- `paper`: six-digit hexadecimal color, e.g. `#FAF8F0`.
+`theme.accent` and `theme.paper` are six-digit hexadecimal colors, for example `#177866` and `#FAF8F0`.
 
 Page IDs and object IDs use 1–80 characters from `[A-Za-z0-9_-]`. The identifiers `__proto__`, `constructor`, and `prototype` are reserved and MUST NOT be used.
 
-For `slides`, the set of keys MUST exactly equal the set of values in `order`; duplicates and missing IDs are invalid.
+For `slides`, the set of keys MUST exactly equal the set of values in `order`. Duplicates and missing IDs are invalid.
 
 ## 5. Slide object
 
-Each value in `slides` is a slide object with the following members:
+Each value in `slides` describes one slide.
 
 | Member | Type | Requirement | Meaning |
 |---|---|---|---|
-| `title` | string | Required | Page title; current implementation limit 500 characters |
+| `title` | string | Required | Page title, current implementation limit 500 characters |
 | `notes` | string | Required | Speaker notes |
 | `background` | color string | Required | Six-digit hexadecimal background color |
-| `reference` | string | Optional; defaults to empty in the Keye slide factory | Optional asset ID for a full-page reference image |
-| `backdrop` | string | Optional; defaults to empty in the Keye slide factory | Optional asset ID for a page background image |
+| `reference` | string | Optional, defaults to empty in the Keye slide factory | Optional asset ID for a full-page reference image |
+| `backdrop` | string | Optional, defaults to empty in the Keye slide factory | Optional asset ID for a page background image |
+| `webPage` | string | Optional | SHA-256 of a complete embedded UTF-8 HTML page |
 | `transition` | string | Required | Page transition identifier |
-| `transitionDuration` | number | Optional; default 0.3; range 0–20 seconds | Page transition duration |
+| `transitionDuration` | number | Optional, default 0.3, range 0–20 seconds | Page transition duration |
 | `elements` | object | Required | Object map keyed by stable object IDs |
 | `order` | array of strings | Required | Back-to-front object order |
 | `steps` | array | Required | Ordered animation and action sequence |
 
 For `elements`, the set of keys MUST exactly equal the set of values in `order`. The current implementation allows up to 5000 objects per page and 10000 animation steps per page.
 
-The transition identifier set is defined by the current Keye transition catalogue in `ui/motion.json`, together with the base values `none`, `fade`, `push`, and `zoom`. Implementations SHOULD treat the catalogue as versioned data rather than hard-coding a localized display label.
+The transition MUST be an ID in the [frozen motion catalogue](catalogues/motion.json). The [animation chapter](specifications/motion.md) describes timing and fallback.
 
 ## 6. Element object
 
-Every element contains the following common members:
+All element types share these fields. Only `font` is optional in this table.
 
 | Member | Type | Meaning |
 |---|---|---|
@@ -134,25 +102,9 @@ Every element contains the following common members:
 | `bold` | boolean | Bold text flag |
 | `font` | string | Font-family name |
 
-Current validation limits are: `x`, `y`, and `rotation` from -100000 to 100000; `w`, `h`, and `size` from 0.01 to 100000; `name` up to 500 characters; `text` up to 200000 characters; and `font` up to 150 characters.
+The reference limits `x`, `y` and `rotation` to ±100000 and `w`, `h` and `size` to 0.01–100000. The respective limits for `name`, `text` and `font` are 500, 200000 and 150 characters.
 
-The currently recognized element types are:
-
-- `ink`
-- `text`
-- `rect`
-- `ellipse`
-- `arrow`
-- `line`
-- `image`
-- `formula`
-- `table`
-- `chart`
-- `audio`
-- `video`
-- `component`
-
-Additional optional members include `asset`, `poster`, `original`, `ink`, `html`, `parameters`, and `actions`. Their use is described below.
+The recognized types are `text`, `rect`, `ellipse`, `arrow`, `line`, `image`, `formula`, `table`, `chart`, `audio`, `video`, `component` and `ink`. Coordinates use a top-left origin, with x increasing rightwards and y downwards. Scale the entire logical canvas uniformly for playback.
 
 ### 6.1 Images and media
 
@@ -162,161 +114,52 @@ The `type` determines the rendering mode. Media playback depends on the browser'
 
 ### 6.2 Tables
 
-For `type: "table"`, `text` is a tab-separated table:
+A `table` stores rows separated by newlines in `text`. Tabs separate cells within each row. Retain empty cells.
 
-- Newline separates rows.
-- Tab separates cells.
+### 6.3 Charts and imported rendering
 
-### 6.3 Charts
+A simple `chart` stores one label and one number per line, separated by a tab. A `pptChart` can have multiple series. Retain trailing tabs to distinguish missing data from zero. [PPT import extensions](specifications/ppt-extensions.md) describes chart fields, media, fonts, navigation, drawing hints and preservation of `original`.
 
-For `type: "chart"`, each line in `text` contains a label, a tab, and a numeric value. The current reference player renders this as a basic horizontal bar chart. This is not a general-purpose chart interchange model.
+### 6.4 Structured text and formulas
 
-### 6.4 Formulas
+A `text` or `formula` element MAY include `richText`. When present, its ordered paragraphs and runs are authoritative. Keep compatibility projections in sync. [Rich text and equations](specifications/rich-text.md) covers stable run IDs, grids, Office Math and legacy inputs.
 
-For `type: "formula"`, `text` may contain MathML. The current player recognizes a restricted subset of MathML elements: `math`, `mrow`, `mi`, `mn`, `mo`, `mtext`, `mfrac`, `msqrt`, `mroot`, `msub`, `msup`, `msubsup`, `mover`, `munder`, `munderover`, `mtable`, `mtr`, `mtd`, and `mspace`.
+### 6.5 Ink
 
-Unsupported or malformed MathML may be displayed as text by the reference implementation.
+An `ink` element MUST include the original sampling view, points and eraser masks. The same model describes annotations on a slide and writing on a separate board. See [Ink and boards](specifications/ink-and-boards.md).
 
-### 6.5 Original rendering metadata
+### 6.6 Interactive components
 
-`original` may store original rendering attributes used by an importer to preserve the appearance of imported native objects when their editable representation has not changed. Its internal structure is implementation-specific in this draft.
-
-### 6.6 Ink objects
-
-For `type: "ink"`, the `ink` member contains:
-
-- `view`: `[x, y, width, height]`, the original sampling coordinate frame.
-- `points`: a non-empty array of point objects, each with numeric `x` and `y`.
-- `masks`: an array of eraser-mask objects.
-
-Each mask contains:
-
-- `points`: a non-empty array of `{ "x": number, "y": number }`.
-- `width`: eraser stroke width.
-- `matrix`: six-number affine transform `[a, b, c, d, e, f]`.
-
-The element's `color` and `size` describe the stroke appearance. The sampling coordinate frame is retained so that resizing and transforms do not destroy the original stroke and eraser geometry.
-
-### 6.7 Interactive components
-
-For `type: "component"`:
-
-- `html` is a self-contained HTML fragment/string; current Keye validation limit is 2,000,000 characters.
-- `parameters` is an object with at most 128 entries. Values are booleans, finite numbers, or strings of up to 8192 characters.
-- `actions` is an array of at most 128 unique action-name strings, each up to 80 characters.
-- `poster` MAY identify a preview image.
-
-The current Keye player runs interactive component HTML in an iframe with `sandbox="allow-scripts"` and an opaque origin. Its Content Security Policy blocks network connections (`connect-src 'none'`) and limits other resource types. Component code receives initial values through `window.studioParams` and may listen for `studio-action` messages from the parent.
-
-This is a reference-implementation security design, not a guarantee that all third-party players are equally safe. Implementers SHOULD treat component HTML as executable, potentially untrusted content and isolate it accordingly. A metadata reader SHOULD NOT execute component code merely to inspect a document.
+A `component` MUST carry `html`. It MAY declare parameters, actions, a preview poster, playback controls and locked libraries. Follow [Component playback](specifications/components.md) to isolate an instance and deliver actions. Follow [Offline libraries](specifications/offline-libraries.md) before enabling any declared dependency.
 
 ## 7. Animation and action steps
 
-Each entry in a slide's `steps` array contains:
-
-| Member | Type | Meaning |
-|---|---|---|
-| `target` | string | ID of an element on the same page |
-| `effect` | string | Effect identifier |
-| `trigger` | string | `click`, `with`, or `after` |
-| `duration` | number | Duration in seconds; current range 0–20 |
-| `delay` | number | Delay in seconds; current range 0–120 |
-
-Optional members include:
-
-- `path`: custom motion path.
-- `direction`: effect-specific direction.
-- `unit`: text animation unit such as object, paragraph, word, or `char`.
-- `action`: component action name when `effect` is `component`.
-- `bookmark`: media start time in seconds; current range 0–86400.
-
-Trigger timing in the current player:
-
-- `click` begins a new click group.
-- `with` starts at the previous effect's start time, plus this step's delay.
-- `after` starts at the previous effect's end time, plus this step's delay.
-
-A component action step MUST target a component element and its `action` MUST be listed in that element's `actions`.
-
-Effect identifiers are defined by the current effect catalogue in `ui/motion.json`, with base compatibility effects including `appear`, `fade`, `rise`, `zoom`, `pulse`, `exit`, `flyout`, `component`, and `custom-path`. The exact catalogue can evolve; a format revision MUST document any incompatible change.
-
-### 7.1 Custom paths
-
-The current specification describes normalized path coordinates relative to the slide dimensions. Supported path commands are based on SVG-like `M`, `L`, `C`, `Q`, and `Z` commands, including relative forms; the current validator additionally accepts an optional trailing `E` end-marker, which the reference player strips before playback. Path coordinates are finite numbers within the range -10000 to 10000. A custom path is stored on the step and is interpreted by the player.
-
-The precise path grammar and edge cases should be covered by a future machine-readable grammar and conformance vectors before this draft is declared stable.
+The slide stores the ordered `steps` array. Each step MUST reference an element on that slide. See [Motion](specifications/motion.md) for the required fields, triggers, custom paths and supported action semantics. The [ID catalogue](catalogues/motion.json) fixes the accepted vocabulary for this draft.
 
 ## 8. Morphing hints
 
-An element MAY include `morphKey` as a cross-slide matching hint. Matching keys are intended to help the player interpolate corresponding objects across slide transitions. This member is an implementation feature and is not required for basic reading or playback.
+A `morphKey` MAY match corresponding objects across adjacent slides. Use a distinct value per matched object on each slide. A player may fall back to the transition without interpolation if matching fails. Editing a hint must leave the element ID and animation targets intact.
 
-## 9. Exported HTML and ZIP packages
+## 9. Delivery
 
-A single-file HTMLPPT document embeds its data and required assets in the HTML file.
+A single-file export includes the JSON payload, all referenced assets and the player. A Keye ZIP delivery can additionally contain page images such as `images/001.png`. An archive of this specification contains documentation, tools and examples. Neither kind of ZIP is itself an HTMLPPT presentation.
 
-Keye can also export a separate ZIP delivery package. The ZIP package contains a presentation directory with the single-file HTML and per-slide PNG images under `images/001.png`, `images/002.png`, and so on. The ZIP is a delivery bundle, not the `.htmlppt` container itself.
+## 10. Validation
 
-## 10. Validation and resource limits
+Validate the container, select the local schema by `deck.format`, then check references, exact order arrays, action targets, paths, digests and library closure. Schema validation alone cannot prove those relationships. The [validator](validation/README.md) documents its scope and implementation limits. Readers SHOULD report limits and give a location or reason on rejection.
 
-The current Keye reference implementation validates, among other things:
+## 11. Compatibility and editing
 
-- `format` equals `classpage/1`.
-- Canvas dimensions are within 20–10000 units.
-- Deck contains 1–2000 slides.
-- Each slide has no more than 5000 elements and 10000 steps.
-- IDs are unique, correctly formed, and consistent with order arrays.
-- Asset references are 64-character lowercase SHA-256 IDs.
-- Colors are `#RRGGBB` or `transparent` where allowed.
-- Object geometry and size are finite and within the ranges specified above.
-- Component parameters/actions and ink data meet their documented bounds.
-
-These limits describe the current Keye implementation. An implementation SHOULD reject malformed or unsafe input with a clear error and SHOULD avoid silently discarding unknown fields when performing a read-modify-write cycle.
-
-## 11. Versioning and compatibility
-
-The `format` value identifies the data-model generation. The current value is `classpage/1`.
-
-A compatible implementation SHOULD:
-
-1. Preserve stable page and object IDs.
-2. Preserve page and object order.
-3. Preserve asset bytes and verify asset digests.
-4. Preserve unknown optional fields when editing, where practical.
-5. Avoid changing the meaning of an existing field within `classpage/1`.
-6. Use a new format identifier for an incompatible data-model change.
-
-The animation and transition catalogue is separately versioned with the reference implementation. Catalogue identifiers are data, not localized labels.
+Editors MUST preserve stable IDs for retained objects, order, asset bytes and the meaning of fields they claim to support. Preserve unrecognized optional fields and their associated data when possible. If an edit could invalidate unsupported content, report the limitation and keep the original available. A player unable to run a component SHOULD use its poster or an explicit placeholder. Replacing executable content with a preview during playback MUST NOT silently change the saved model.
 
 ## 12. Security considerations
 
-- Parse the `classpage-data` block as JSON; do not execute HTML scripts during metadata extraction.
-- Verify SHA-256 asset identifiers against decoded bytes.
-- Treat embedded component HTML as executable code.
-- Isolate components in a sandbox and apply a restrictive Content Security Policy.
-- Do not automatically fetch external resources referenced by arbitrary HTML.
-- Limit file, asset, object, and nesting sizes to avoid resource-exhaustion attacks.
-- Treat presentation text, notes, and component content as untrusted input.
+Treat the player, component source, embedded libraries and web pages as executable input. Parsing data does not authenticate a publisher. A digest stored beside an asset can detect damaged bytes. It cannot establish a trusted source for a script. Apply independent trust decisions, isolation, strict resource budgets and a restrictive content policy. Never evaluate imported expressions as code. Disable external XML entities and avoid external resolution when inspecting Office Math. Opening a downloaded HTML document directly executes its wrapper.
 
-## 13. Known limitations of this draft
+## 13. Open questions
 
-This draft does not define a complete general-purpose replacement for PowerPoint. The current reference implementation does not claim full PPTX round-trip fidelity, complete slide-master support, macro execution, all SmartArt/chart types, or native 3D mesh import.
+Independent implementation testing, font and glyph metrics, rendering tolerances, exact interpolation, unsupported Office extensions and adversarial playback tests remain open. This draft makes no general claim of lossless PPT or PPTX interchange, full Office object support, macro execution or independent certification.
 
-The following areas need additional normative detail and independent test vectors before a stable 1.0 release:
+## 14. Reference and publication history
 
-- Complete JSON Schema for all element subtypes.
-- Exact custom-path grammar.
-- Full effect and transition catalogue snapshot and compatibility rules.
-- Detailed morphing rules.
-- Cross-implementation rendering tolerances.
-- Security test vectors for interactive components.
-- Independent reader/writer interoperability tests.
-
-## 14. Reference implementation
-
-- Repository: <https://github.com/BooksBoss17/Keye>
-- Current implementation-derived format note: <https://github.com/BooksBoss17/Keye/blob/main/FORMAT.md>
-- Deck validation: <https://github.com/BooksBoss17/Keye/blob/main/deck.py>
-- HTML import/export: <https://github.com/BooksBoss17/Keye/blob/main/portable.py>
-- Player: <https://github.com/BooksBoss17/Keye/blob/main/ui/player.js>
-- Component sandbox: <https://github.com/BooksBoss17/Keye/blob/main/ui/component.js>
-- Animation catalogue: <https://github.com/BooksBoss17/Keye/blob/main/ui/motion.json>
+[Sources](SOURCES.md) identifies the reference revision. [Changes](CHANGELOG.md) tracks technical publications. The [publication record](DEFENSIVE-PUBLICATION-RECORD.md) retains historical evidence. [Conformance](CONFORMANCE.md) defines the current test scope.

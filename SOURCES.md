@@ -1,5 +1,27 @@
 # Sources and legal references
 
+## Technical draft 3 · 2026-12-15
+
+The technical baseline is [Keye 1.22.7](https://github.com/BooksBoss17/Keye/tree/44d6ba496ca86acd4d768334f85a822083803edf). The [comparison with Keye 1.23.0](https://github.com/BooksBoss17/Keye/compare/44d6ba496ca86acd4d768334f85a822083803edf...54d36db336e8bdf74fb35a0ac09c23c5b7416016) leaves the following sources unchanged. The examples were also checked against 1.23.0.
+
+- [FORMAT.md](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/FORMAT.md)
+- [deck.py](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/deck.py)
+- [portable.py](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/portable.py)
+- [store.py](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/store.py)
+- [component_resources.py](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/component_resources.py)
+- [resource_manifest.json](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/resource_manifest.json)
+- [richtext.py](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/richtext.py)
+- [equations.py](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/equations.py)
+- [pptx_motion.py](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/pptx_motion.py)
+- [ui/motion.json](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/ui/motion.json)
+- [ui/player.js](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/ui/player.js)
+- [ui/component.js](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/ui/component.js)
+- [ui/ink.js](https://github.com/BooksBoss17/Keye/blob/44d6ba496ca86acd4d768334f85a822083803edf/ui/ink.js)
+
+The [motion catalogue](catalogues/motion.json) combines the effect and transition IDs with built-in compatibility IDs from the document validator. The [resource catalogue](catalogues/resources.json) records exact locked identities, API names, sizes, dependencies, license identifiers and compressed digests. Each catalogue includes a source URL and the SHA-256 of that source file. The [cube notice](examples/THIRD_PARTY_NOTICES.txt) identifies the only bundled third-party library.
+
+## Earlier reference list
+
 Sources checked while preparing this draft on 2026-11-30.
 
 ## Technical reference implementation

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HTMLPPT</title>
+<style>
+body{margin:0;background:#132b36;display:grid;height:100vh;place-items:center;font-family:system-ui,sans-serif}
+main{position:relative;width:min(100vw,177.777778vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
+main>*{position:absolute;display:flex;align-items:center;white-space:pre-wrap}
+iframe{width:100%;height:100%;border:0;border-radius:2cqw}
+table{width:98%;text-align:left;border-collapse:collapse}
+td,th{padding:.96cqw;border-bottom:1px solid #c7d6d3}
+td:not(:first-child){width:36%;font-variant-numeric:tabular-nums}
+i{display:inline-block;height:1.25cqw;margin-right:1cqw;border-radius:.28cqw}
+</style>
+<main></main>
+<script id="classpage-data" type="application/json">{
+  "deck": {
+    "format": "classpage/1",
+    "title": "Minimal HTMLPPT Example",
+    "width": 960,
+    "height": 540,
+    "theme": {
+      "accent": "#177866",
+      "paper": "#FAF8F0"
+    },
+    "slides": {
+      "p1": {
+        "title": "First page",
+        "notes": "",
+        "background": "#FAF8F0",
+        "reference": "",
+        "backdrop": "",
+        "transition": "fade",
+        "order": [
+          "title"
+        ],
+        "elements": {
+          "title": {
+            "type": "text",
+            "name": "Title",
+            "text": "Hello, HTMLPPT",
+            "x": 80,
+            "y": 80,
+            "w": 600,
+            "h": 100,
+            "rotation": 0,
+            "size": 48,
+            "color": "#192D31",
+            "fill": "transparent",
+            "align": "left",
+            "bold": false,
+            "font": "system-ui"
+          }
+        },
+        "steps": []
+      }
+    },
+    "order": [
+      "p1"
+    ]
+  },
+  "assets": {}
+}</script>
+<script>
+'use strict';
+const {deck,assets}=JSON.parse(document.querySelector('#classpage-data').textContent);
+const slide=deck.slides[deck.order[0]], main=document.querySelector('main');
+document.title=deck.title;
+main.style.background=slide.background;
+const add=(parent,tag,content)=>{const node=document.createElement(tag);
+  if(content!==undefined)node.textContent=content;
+  parent.append(node);return node};
+const htmlSafe=o=>JSON.stringify(o).replace(/</g,'\\u003c');
+async function render(box,obj){
+  if(obj.type==='chart'){
+    const table=add(box,'table'), head=add(table,'tr');
+    for(const s of ['季度 / Quarter',...obj.pptChart.series])add(head,'th',s);
+    const rows=obj.text.split('\n').map(s=>s.split('\t'));
+    const max=Math.max(1,...rows.flatMap(row=>row.slice(1).map(Number)));
+    for(const [label,...values] of rows){
+      const tr=add(table,'tr');add(tr,'td',label);
+      values.forEach((value,j)=>{
+        const td=add(tr,'td');
+        if(value===''){td.textContent='—';return}
+        const bar=add(td,'i');bar.style.width=75*Number(value)/max+'%';
+        bar.style.background=obj.pptChart.colors[j];add(td,'span',value);
+      });
+    }
+  }else if(obj.type==='component'){
+    const frame=add(box,'iframe');
+    frame.title=obj.name;frame.setAttribute('sandbox','allow-scripts');
+    let imports='';
+    for(const ref of (obj.dependencies||[])){
+      const bytes=Uint8Array.from(atob(assets[ref.asset].split(',')[1]),v=>v.charCodeAt(0));
+      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+      if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==ref.asset ||
+          ref.asset!=='' || ref.id!=='three@0.160.0')throw Error('Unexpected library');
+      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const text=await new Response(stream).text();
+      imports+='<script>'+text.replace(/<\/script/gi,'<\\/script')+'\n<\/script>';
+    }
+    frame.srcdoc='<!doctype html><meta charset="utf-8"><script>window.studioParams='+
+      htmlSafe(obj.parameters)+';<\/script>'+imports+'<body>'+obj.html;
+  }else if(obj.type==='formula'){
+    const xml=new DOMParser().parseFromString(obj.omml,'application/xml');
+    const m='http://www.w3.org/1998/Math/MathML';
+    const math=document.createElementNS(m,'math'), frac=document.createElementNS(m,'mfrac');
+    for(const s of ['num','den']){
+      const n=document.createElementNS(m,'mn');
+      n.textContent=xml.getElementsByTagNameNS('*',s)[0].textContent;frac.append(n);
+    }
+    math.append(frac);box.append(math);
+  }else box.textContent=obj.text;
+}
+for(const key of slide.order){
+  const obj=slide.elements[key], box=add(main,'section');
+  Object.assign(box.style,{left:obj.x*100/deck.width+'%',top:obj.y*100/deck.height+'%',
+    width:obj.w*100/deck.width+'%',height:obj.h*100/deck.height+'%',
+    fontSize:obj.size*100/deck.width+'cqw',color:obj.color,fontWeight:obj.bold?'700':'400'});
+  render(box,obj).catch(e=>{box.textContent='Preview unavailable. '+e.message});
+}
+</script></html>

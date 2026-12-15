@@ -1,61 +1,32 @@
-# Conformance and verification status
+# Conformance and verification
 
-**Status: initial test plan; no independent implementation certification has been performed.**
+**Technical draft 3. Independent implementations have not been certified.**
 
-## 1. Conformance roles
+A compatibility statement should name the tested draft, document generations, implementation version, role, features, fallbacks and environment. A successful parse establishes a limited reading result. Playback and editing need separate evidence.
 
-An implementation may describe itself as one or more of the following:
+| Role | Minimum evidence for the claimed features |
+|---|---|
+| Reader | Recover the authoritative payload without execution. Check version, map order, stable IDs, references, bytes and locks. Report incomplete data. |
+| Player | Show supported slides offline. Exercise the declared timing, component controls, web pages, media and fallbacks. Document platform limits. |
+| Writer | Emit an unambiguous UTF-8 container with a playable wrapper, safe JSON embedding, correct generation and all referenced bytes. Reopen it in a clean environment. |
+| Editor | Change an identified object and preserve unrelated IDs, order, fields, original bytes and valid actions. Report any migration or unsupported edit. |
 
-- **Reader:** extracts and validates the `classpage-data` JSON payload.
-- **Player:** renders the deck and plays supported transitions, effects, and component actions.
-- **Writer:** emits a valid single-file HTMLPPT document.
-- **Editor:** modifies a document while retaining stable IDs, ordering, assets, and supported data.
+## Reproducible checks
 
-Do not claim full conformance merely because a program can open a sample file.
+Start with the [CLI and tests](validation/README.md). The two schemas describe JSON structure. The validator adds cross-object and byte checks. The [examples](examples/README.md) contain tiny inline players specific to the examples.
 
-## 2. Initial test vectors
+1. Check both schemas against the corresponding examples. Check that the other generation is rejected. Try every [positive](validation/valid) and [negative](validation/invalid) vector using a fresh asset store per input.
+2. Read [minimal.htmlppt](examples/minimal.htmlppt) without running the player and compare to [minimal-deck.json](examples/minimal-deck.json). Check all nonempty asset references before merging files into a local library. Previously cached bytes can hide a missing asset.
+3. Import the five examples and export them again. Compare parsed JSON, preserving array order and all bytes. Compare structured math and regenerated projections separately during legacy migrations. Change a rich text run, a chart cell and a component parameter. Check that unrelated elements survive.
+4. Share one locked library between two components, remove one reference and then remove the last reference. Expect one embedded copy while used, then `classpage/1`. Check a wrong version, a missing prerequisite, a reordered lock list and a changed byte.
+5. Open trusted HTML copies in a fresh browser context with the network disabled. Check visible slide content, the slider result, cube rotation and network attempts. Test skipped component actions with a sibling reveal. Confirm annotations and boards survive saving independently of slide count.
 
-The file `examples/minimal-deck.json` is the JSON payload object used by the minimal fixture. It is not a complete playable HTML file.
+## Evidence for this publication
 
-A conforming reader should test at least:
+The five original files were imported and re-exported through Keye 1.23.0 in isolated storage. The five parsed payloads compared equal after export. An offline Edge run opened the five originals and five re-exports as HTML, checked slide titles, exercised both sliders and observed the cube canvas change. The run recorded no HTTP(S) requests or uncaught page errors. All five positive and thirteen negative JSON vectors agreed with the reference importer using separate empty stores. These are sample checks. The additional interaction and editing scenarios above are a test plan for implementers.
 
-1. `deck.format` equals `classpage/1`.
-2. `deck.order` contains every slide ID exactly once.
-3. Each slide `order` contains every element ID exactly once.
-4. IDs conform to the documented pattern and do not use reserved property names.
-5. Asset identifiers are 64-character lowercase SHA-256 digests.
-6. Decoded asset bytes match their identifiers.
-7. Every non-empty asset reference resolves.
-8. Element geometry contains finite values within current validation limits.
-9. Animation targets exist on the same slide.
-10. Component action steps refer to declared component actions.
-11. A metadata-only import does not execute arbitrary scripts in the HTML wrapper.
-12. Unknown optional fields are not silently discarded by a read-modify-write implementation.
+The automated workflow checks file hashes, schema and sample reproducibility, payload validation and unit tests. It does not install Keye or perform browser or pixel comparisons.
 
-## 3. Reference implementation checks
+## Release rule
 
-The Keye repository includes tests under `tests/`. Its README documents:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-It also includes browser tests requiring the documented browser test environment.
-
-These are tests of the Keye reference implementation. They do not establish interoperability between independent implementations.
-
-## 4. Draft limitations
-
-Before declaring a stable specification, the project should add:
-
-- a machine-readable JSON Schema;
-- invalid and boundary-value fixtures;
-- an exact custom-path grammar;
-- a fixed catalogue snapshot for each stable specification release;
-- a second, independently developed reader or player;
-- round-trip tests between independent writer and reader implementations;
-- security tests for embedded components.
-
-## 5. Release rule
-
-Until the above work is complete, releases MUST be labelled Draft or Pre-release. Do not describe this draft as a formally ratified international standard or as independently certified.
+Keep releases labelled Draft or Pre-release pending independent reader, writer and player tests, comparison tolerances and broader isolation and rendering tests. Do not describe this publication as a formally ratified standard or as independently certified.

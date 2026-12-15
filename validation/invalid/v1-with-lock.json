@@ -1,0 +1,71 @@
+{
+  "deck": {
+    "format": "classpage/1",
+    "title": "Minimal HTMLPPT Example",
+    "width": 960,
+    "height": 540,
+    "theme": {
+      "accent": "#177866",
+      "paper": "#FAF8F0"
+    },
+    "slides": {
+      "p1": {
+        "title": "First page",
+        "notes": "",
+        "background": "#FAF8F0",
+        "reference": "",
+        "backdrop": "",
+        "transition": "fade",
+        "order": [
+          "title"
+        ],
+        "elements": {
+          "title": {
+            "type": "component",
+            "name": "Title",
+            "text": "",
+            "x": 80,
+            "y": 80,
+            "w": 600,
+            "h": 100,
+            "rotation": 0,
+            "size": 48,
+            "color": "#192D31",
+            "fill": "transparent",
+            "align": "left",
+            "bold": false,
+            "font": "system-ui",
+            "html": "<output>Ready</output>",
+            "actions": [
+              "start",
+              "reset"
+            ],
+            "entryAction": "reset",
+            "rememberState": true,
+            "playbackMode": "hybrid",
+            "dependencies": [
+              {
+                "id": "three@0.160.0",
+                "asset": "b3a5bd260f0e2a1df920f522dad19ad1db258e48b0dde58f9cd33828d135e3e1"
+              }
+            ]
+          }
+        },
+        "steps": [
+          {
+            "target": "title",
+            "effect": "component",
+            "trigger": "click",
+            "duration": 1,
+            "delay": 0,
+            "action": "start"
+          }
+        ]
+      }
+    },
+    "order": [
+      "p1"
+    ]
+  },
+  "assets": {}
+}

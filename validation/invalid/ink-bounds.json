@@ -1,0 +1,112 @@
+{
+  "deck": {
+    "format": "classpage/1",
+    "title": "Minimal HTMLPPT Example",
+    "width": 960,
+    "height": 540,
+    "theme": {
+      "accent": "#177866",
+      "paper": "#FAF8F0"
+    },
+    "slides": {
+      "p1": {
+        "title": "First page",
+        "notes": "",
+        "background": "#FAF8F0",
+        "reference": "",
+        "backdrop": "",
+        "transition": "fade",
+        "order": [
+          "title"
+        ],
+        "elements": {
+          "title": {
+            "type": "text",
+            "name": "Title",
+            "text": "Hello, HTMLPPT",
+            "x": 80,
+            "y": 80,
+            "w": 600,
+            "h": 100,
+            "rotation": 0,
+            "size": 48,
+            "color": "#192D31",
+            "fill": "transparent",
+            "align": "left",
+            "bold": false,
+            "font": "system-ui"
+          }
+        },
+        "steps": []
+      }
+    },
+    "order": [
+      "p1"
+    ],
+    "boards": [
+      {
+        "width": 960,
+        "height": 540,
+        "elements": {
+          "stroke": {
+            "type": "ink",
+            "name": "Title",
+            "text": "",
+            "x": 80,
+            "y": 80,
+            "w": 600,
+            "h": 100,
+            "rotation": 0,
+            "size": 4,
+            "color": "#192D31",
+            "fill": "transparent",
+            "align": "left",
+            "bold": false,
+            "font": "system-ui",
+            "ink": {
+              "view": [
+                0,
+                0,
+                0.001,
+                50
+              ],
+              "points": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 120,
+                  "y": 50
+                }
+              ],
+              "masks": [
+                {
+                  "width": 8,
+                  "matrix": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "points": [
+                    {
+                      "x": 60,
+                      "y": 25
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "order": [
+          "stroke"
+        ]
+      }
+    ]
+  },
+  "assets": {}
+}
