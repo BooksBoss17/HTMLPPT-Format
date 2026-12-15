@@ -1,6 +1,6 @@
 # Current file manifest (SHA-256)
 
-File bytes for the technical draft `v1.0.0-draft.3`. Paths are relative to the repository root. This file excludes itself. The [original manifest](MANIFEST-SHA256.md) retains the first publication paths.
+File bytes on main after recording the publication of `v1.0.0-draft.3`. Paths are relative to the repository root. This file excludes itself. The [original manifest](MANIFEST-SHA256.md) retains the first publication paths.
 
 To verify a checkout or an extracted release, run `python validation/check_manifest.py`.
 
@@ -11,7 +11,7 @@ To verify a checkout or an extracted release, run `python validation/check_manif
 | `.gitignore` | `22bc478fc0eb97818e8c2efd9a6c8f9dce55490bdd8074a3f2b6b8653c5c12d5` |
 | `CHANGELOG.md` | `2cedf91785a233fcf8219f58b44884df421fbc6a6b95eb7a221e36a98874c733` |
 | `CONFORMANCE.md` | `bd790d4c925f6f19af6076f8756871c25fa625f8c20622ae8fd3d02565a1b8c7` |
-| `DEFENSIVE-PUBLICATION-RECORD.md` | `7285c04d3bf087914b560dda0ebe0e057679684813fdbb016c9d96bc91bdcda4` |
+| `DEFENSIVE-PUBLICATION-RECORD.md` | `9140f8a7629936aaada1a4abf5c340ae121ee458104903b9abc2dc8cf6fbfc1f` |
 | `LICENSE` | `d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744` |
 | `MANIFEST-SHA256.md` | `c24d84e715458b08876f3bf5a79762541166819443e268df97ac9cf5390bbfbd` |
 | `OPEN-FORMAT-POLICY.md` | `312969c5b58a30b3e78f36500e19294e6cc92f0db782f38a94bc7223cc65b2a7` |

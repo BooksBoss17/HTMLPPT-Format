@@ -117,3 +117,23 @@ Do not rewrite or force-push the historical commits or tags used as publication 
 - USPTO, MPEP 2128 — public accessibility and electronic publications as prior art: <https://www.uspto.gov/web/offices/pac/mpep/s2128.html>
 - Open Web Foundation, OWFa 1.0 Patent-only: <https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0-patent-only>
 - Zenodo, enabling a GitHub repository for archival: <https://help.zenodo.org/docs/github/enable-repository/>
+
+## 8. Third publication event · v1.0.0-draft.3
+
+The earlier sections retain the original publication wording. This technical draft covers `classpage/1` and `classpage/2`. It adds the document generation rule, library locks and resource identities, structured text and math, boards, playback, motion and import extensions. See the [tagged specification](https://github.com/BooksBoss17/HTMLPPT-Format/blob/v1.0.0-draft.3/SPECIFICATION.md), [chapters](https://github.com/BooksBoss17/HTMLPPT-Format/tree/v1.0.0-draft.3/specifications) and [file manifest](https://github.com/BooksBoss17/HTMLPPT-Format/blob/v1.0.0-draft.3/CURRENT-MANIFEST-SHA256.md).
+
+- [GitHub pre-release](https://github.com/BooksBoss17/HTMLPPT-Format/releases/tag/v1.0.0-draft.3) published at `2026-12-15T06:44:38Z` according to [GitHub release metadata](https://api.github.com/repos/BooksBoss17/HTMLPPT-Format/releases/482785133). GitHub reported `immutable=true`.
+- [Version tag](https://github.com/BooksBoss17/HTMLPPT-Format/tree/v1.0.0-draft.3) points to [`d3926fd5ebf82fed1e2855ac73602c69334dbba7`](https://github.com/BooksBoss17/HTMLPPT-Format/commit/d3926fd5ebf82fed1e2855ac73602c69334dbba7). The [automated checks](https://github.com/BooksBoss17/HTMLPPT-Format/actions/runs/49481631147) passed for that commit.
+- The original technical baseline is [Keye 1.22.7](https://github.com/BooksBoss17/Keye/commit/44d6ba496ca86acd4d768334f85a822083803edf). [Conformance notes](https://github.com/BooksBoss17/HTMLPPT-Format/blob/v1.0.0-draft.3/CONFORMANCE.md) record the sample checks with 1.23.0.
+- The attached ZIP and checksum file were downloaded without credentials on 2026-12-15. The ZIP and both generated source archives contained the same 59 repository files with identical file bytes. Generated archives can change at the hosting provider. The hashes below record the downloads observed on that date.
+
+| Artifact | SHA-256 |
+|---|---|
+| `SPECIFICATION.md` at the tag | `9ce943e543aa5d33ca0a6e088a1eea495665409762929c66ae480adbc7b793e4` |
+| `CURRENT-MANIFEST-SHA256.md` at the tag | `445341864c8ba8533aac380066efa0cf8f9b2cb8b503cd0bbdc2dd38911d9910` |
+| [HTMLPPT-Format-1.0.0-draft.3.zip](https://github.com/BooksBoss17/HTMLPPT-Format/releases/download/v1.0.0-draft.3/HTMLPPT-Format-1.0.0-draft.3.zip) | `3232d0011a90a4530bc49d896208532d67b068fdcdd599d3623aea5fcf6ff3fd` |
+| [HTMLPPT-Format-1.0.0-draft.3.sha256](https://github.com/BooksBoss17/HTMLPPT-Format/releases/download/v1.0.0-draft.3/HTMLPPT-Format-1.0.0-draft.3.sha256) | `732ef9c6ed409388441643f35d57f2d273e759d8a1f7d690424caed9451beb67` |
+| [GitHub source zip](https://codeload.github.com/BooksBoss17/HTMLPPT-Format/zip/refs/tags/v1.0.0-draft.3) | `da452ba54d614ba3b5b4958339484c91af39af25a9e28c7a0ca303b53d91c4ba` |
+| [GitHub source tar.gz](https://codeload.github.com/BooksBoss17/HTMLPPT-Format/tar.gz/refs/tags/v1.0.0-draft.3) | `b861a52e8a479f4e560762775f2734793770f22e45bfffa53946423743920737` |
+
+This entry and its matching main-branch manifest were added after publication. The tag retains the released files.
