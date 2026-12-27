@@ -1,8 +1,18 @@
 # Playable examples · 可播放样例
 
-Copy a trusted `.htmlppt` file to a file ending in `.html` and open the copy in a recent browser. Each pair uses the same bytes. To edit the data in Keye, open the original `.htmlppt`. No local web server is required.
+Three interchangeable representations of five small decks. Use the native files with Keye 1.26.36+ and open the HTML files directly in a recent browser. The original text samples below retain their historical names and bytes.
 
-将可信样例复制一份，扩展名改为 `.html`，用新版浏览器打开。用可页打开原来的 `.htmlppt` 可以继续编辑。每个样例都只有一页，便于查看源码和比对结果。
+每组提供新版工作文件、离线网页和历史文本样例。浏览器请直接打开 HTML。旧样例保留在本目录，供旧读取器对照。立方体内含原始 Three.js r160 脚本，许可随包提供。
+
+| Sample · 主题 | Native · 新工作文件 | Browser · 离线网页 |
+| --- | --- | --- |
+| Chart · 图表 | [chart.htmlppt](native/chart.htmlppt) | [chart.html](chart.html) |
+| Slider · 交互 | [interactive.htmlppt](native/interactive.htmlppt) | [interactive.html](interactive.html) |
+| Math · 公式 | [mathematics.htmlppt](native/mathematics.htmlppt) | [mathematics.html](mathematics.html) |
+| Hello · 基础 | [minimal.htmlppt](native/minimal.htmlppt) | [minimal.html](minimal.html) |
+| Cube · 三维 | [three-dimensional.htmlppt](native/three-dimensional.htmlppt) | [three-dimensional.html](three-dimensional.html) |
+
+## Legacy files · 历史文本样例
 
 | File | Generation | What to check |
 |---|---|---|

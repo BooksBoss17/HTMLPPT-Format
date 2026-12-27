@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BooksBoss17/HTMLPPT-Format/raw/v1.0.0-draft.4/schemas/keye-htmlppt-1.schema.json",
+  "type": "object",
+  "required": [
+    "format",
+    "deckSha256",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "keye-htmlppt/1"
+    },
+    "deckSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "copyId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$",
+      "maxLength": 32
+    },
+    "assets": {
+      "type": "object",
+      "maxProperties": 32768,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$",
+        "maxLength": 64
+      },
+      "additionalProperties": {
+        "enum": [
+          "application/octet-stream",
+          "audio/mpeg",
+          "audio/ogg",
+          "audio/wav",
+          "image/gif",
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "video/mp4",
+          "video/webm"
+        ]
+      }
+    }
+  }
+}

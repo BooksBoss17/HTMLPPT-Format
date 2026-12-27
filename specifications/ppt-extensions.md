@@ -30,7 +30,7 @@ Series B has a recorded zero in Q1 and no value in Q2. Keep the final tab of tha
 
 ## Fonts and media
 
-`deck.pptFonts` holds up to 24 faces with nonblank `family`, boolean `bold` and `italic`, and an `asset` digest for EOT bytes. Keye's import budgets are 24 MiB per face and 72 MiB combined. Keep fonts scoped to the document and respect the original permissions. Use fallback fonts if loading is unavailable.
+`deck.pptFonts` holds up to 24 faces with nonblank `family`, boolean `bold` and `italic`, and an `asset` digest for EOT bytes. Older imports used budgets of 24 MiB per face and 72 MiB combined. Keye 1.26.36 preserves existing faces, maps newly imported text to bundled open fonts and embeds required fallbacks in browser HTML. Built-in fallback fonts are separate from document-owned assets. Keep fonts scoped to the document and respect the original permissions. Use fallback fonts if loading is unavailable.
 
 A transcoded video may point `asset` at a playback copy and `pptOriginalMedia` at the untouched source bytes. Preserve both plus any `poster`. Deduplicate shared bytes by digest. Do not copy local converter commands or paths into the document.
 

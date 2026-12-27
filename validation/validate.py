@@ -10,6 +10,10 @@ import json
 import math
 from pathlib import Path
 import re
+import stat
+import struct
+import zipfile
+import zlib
 import sys
 import xml.etree.ElementTree as ET
 
@@ -90,16 +94,168 @@ class Payload(HTMLParser):
         return parse_json("".join(self.parts))
 
 
-def load_file(path):
+MAGIC = b"PK\x03\x04"
+NATIVE = "keye-htmlppt/1"
+MAX_TOTAL = 2**31 - 1
+MAX_COUNT = 32768
+BLOCK = 512 * 1024
+MIMES = {BINARY, "image/png", "image/jpeg", "image/gif", "image/webp",
+         "audio/wav", "audio/ogg", "audio/mpeg", "video/mp4", "video/webm"}
+
+
+def directory(stream):
+    """Bound the central directory before allocating ZipInfo records."""
+    size = stream.seek(0, 2)
+    require(42 <= size <= MAX_TOTAL, "invalid ZIP length")
+    stream.seek(-42, 2)
+    require(stream.read(4) != b"PK\x06\x07", "ZIP64 is not supported")
+    stream.seek(-22, 2)
+    sig, disk, start, n, count, length, offset, comment = struct.unpack("<4s4H2IH", stream.read(22))
+    require(sig == b"PK\x05\x06" and disk == start == comment == 0 and
+            2 <= n == count <= MAX_COUNT + 2 and 46*n <= length <= 128*n and
+            offset + length == size-22, "invalid ZIP directory")
+    with zipfile.ZipFile(stream) as archive:
+        infos = sorted(archive.infolist(), key=lambda item: item.header_offset)
+    require(len(infos) == n and infos[0].header_offset == 0, "unexpected ZIP entry count or prefix")
+    index, total = {}, 0
+    for i, info in enumerate(infos):
+        name = info.orig_filename
+        require(name == info.filename and name not in index and
+                (name in ("manifest.json", "deck.json") or re.fullmatch(r"assets/[a-f0-9]{64}", name)),
+                "invalid or duplicate member name")
+        require(not info.extra and not info.comment and not info.volume and
+                not (info.flag_bits & ~0x808) and not (info.external_attr & 16) and
+                stat.S_IFMT(info.external_attr >> 16) in (0, stat.S_IFREG) and
+                info.compress_type in (0, 8), "unsupported ZIP member")
+        limit = 4*1024**2 if name == "manifest.json" else MAX_ASSET
+        total += info.file_size
+        require(0 < info.file_size <= limit and total <= MAX_TOTAL and info.compress_size > 0 and
+                (info.compress_type != 0 or info.compress_size == info.file_size), "invalid ZIP size")
+        stream.seek(info.header_offset)
+        tag, _, flags, method, _, _, crc, packed, raw, nlen, extra = struct.unpack(
+            "<4s5H3I2H", stream.read(30))
+        require(tag == MAGIC and flags == info.flag_bits and method == info.compress_type and
+                nlen == len(name) and extra == 0 and stream.read(nlen) == name.encode("ascii"),
+                "local header mismatch")
+        pos = stream.tell()
+        next_offset = infos[i+1].header_offset if i+1 < n else offset
+        gap = next_offset - pos - info.compress_size
+        expected = (info.CRC, info.compress_size, info.file_size)
+        if flags & 8:
+            require(gap in (12, 16) and (crc, packed, raw) in ((0, 0, 0), expected),
+                    "invalid data descriptor length")
+            stream.seek(next_offset-gap)
+            if gap == 16:
+                require(stream.read(4) == b"PK\x07\x08", "invalid ZIP descriptor signature")
+            require(struct.unpack("<3I", stream.read(12)) == expected, "ZIP descriptor mismatch")
+        else:
+            require(gap == 0 and (crc, packed, raw) == expected, "invalid local size or CRC")
+        index[name] = (pos, info)
+    require({"manifest.json", "deck.json"} <= index.keys(), "missing manifest.json or deck.json")
+    return index
+
+
+def read_entry(stream, entry, keep):
+    """Stream each member exactly once. Reject overlong expansions and trailing DEFLATE bytes."""
+    pos, info = entry
+    stream.seek(pos)
+    decoder = zlib.decompressobj(-15) if info.compress_type == 8 else None
+    pending, remaining = b"", info.compress_size
+    digest, data, count, crc = hashlib.sha256(), bytearray(), 0, 0
+    # zlib can buffer remaining output even when it consumed the last compressed byte.
+    while remaining or pending or (decoder and not decoder.eof):
+        if not pending and remaining:
+            pending = stream.read(min(remaining, BLOCK))
+            require(pending, "truncated entry")
+            remaining -= len(pending)
+        if decoder:
+            before = len(pending)
+            part = decoder.decompress(pending, min(BLOCK, info.file_size - count + 1))
+            require(part or decoder.eof or len(decoder.unconsumed_tail) < before, "truncated DEFLATE stream")
+            pending = decoder.unconsumed_tail
+            require(not decoder.unused_data and not (decoder.eof and (pending or remaining)),
+                    "trailing compressed data")
+        else:
+            part, pending = pending, b""
+        count += len(part)
+        require(count <= info.file_size, "declared entry size exceeded")
+        digest.update(part)
+        crc = zlib.crc32(part, crc)
+        if keep:
+            data.extend(part)
+    require((not decoder or decoder.eof) and count == info.file_size and crc == info.CRC,
+            "incomplete member or CRC mismatch")
+    return data, digest.hexdigest()
+
+
+def read_native(stream, materialize):
+    try:
+        members = directory(stream)
+        if materialize:
+            require(sum(i.file_size for _, i in members.values()) <= MAX_DOCUMENT,
+                    "load_file memory limit exceeded, use inspect_file")
+        raw, _ = read_entry(stream, members.pop("manifest.json"), True)
+        manifest = parse_json(raw.decode("utf-8"))
+        require(manifest.get("format") == NATIVE, "unknown native version")
+        require(manifest.keys() <= {"format", "copyId", "deckSha256", "assets"},
+                "unexpected manifest field")
+        if "copyId" in manifest:
+            copy_id = manifest["copyId"]
+            require(isinstance(copy_id, str) and re.fullmatch("[a-f0-9]{32}", copy_id),
+                    "invalid copyId")
+        assets = manifest.get("assets")
+        require(isinstance(assets, dict) and len(assets) <= MAX_COUNT, "invalid asset manifest")
+        raw, checksum = read_entry(stream, members.pop("deck.json"), True)
+        require(checksum == manifest.get("deckSha256"), "deck digest mismatch")
+        deck = parse_json(raw.decode("utf-8"))
+        del raw
+        require(members.keys() == {"assets/" + k for k in assets}, "asset directory mismatch")
+        meta, urls = {}, {}
+        for key, mime in assets.items():
+            require(isinstance(mime, str) and mime in MIMES, "unsupported MIME type")
+            entry = members["assets/" + key]
+            data, checksum = read_entry(stream, entry, materialize)
+            require(checksum == key, "asset digest mismatch")
+            meta[key] = (mime, entry[1].file_size)
+            if materialize:
+                urls[key] = "data:" + mime + ";base64," + base64.b64encode(data).decode("ascii")
+        # Bytes have already been checked. Run shared model checks without inflating
+        # every media member to a data URL for the command-line inspector.
+        result = _validate({"deck": deck, "assets": {}}, meta)
+        return {"deck": deck, "assets": urls}, result
+    except (zipfile.BadZipFile, zipfile.LargeZipFile, struct.error, zlib.error,
+            NotImplementedError, UnicodeError, EOFError) as err:
+        raise Invalid("malformed native package") from err
+
+
+def _read(path, materialize):
     path = Path(path)
     require(path.is_file(), "expected an ordinary file")
-    require(0 < path.stat().st_size <= MAX_DOCUMENT, "document outside the 1 byte–512 MiB tool limit")
-    data = path.read_text(encoding="utf-8-sig")
-    if path.suffix.lower() == ".json" or data.lstrip().startswith("{"):
-        return parse_json(data)
+    suffix = path.suffix.lower()
+    with path.open("rb") as stream:
+        if stream.read(4) == MAGIC:
+            require(suffix == ".htmlppt", "native ZIP needs a .htmlppt extension")
+            package, info = read_native(stream, materialize)
+            return NATIVE, package, info
+        require(0 < stream.seek(0, 2) <= MAX_DOCUMENT, "text tool limit is 512 MiB")
+        stream.seek(0)
+        data = stream.read(MAX_DOCUMENT + 1).decode("utf-8-sig")
+    if suffix == ".json" or data.lstrip().startswith("{"):
+        require(suffix not in (".html", ".htmlppt"), "raw JSON is not a presentation file")
+        return "payload-json", parse_json(data), None
     reader = Payload()
     reader.feed(data)
-    return reader.payload()
+    return ("legacy-htmlppt" if suffix == ".htmlppt" else "offline-html"), reader.payload(), None
+
+
+def load_file(path):
+    """Materialize the logical {deck, assets} representation for smaller files."""
+    return _read(path, True)[1]
+
+
+def inspect_file(path):
+    container, package, info = _read(path, False)
+    return {"container": container, **(info or validate(package))}
 
 
 @lru_cache(maxsize=2)
@@ -267,14 +423,20 @@ def ordered(container, name):
 
 def validate(pkg):
     """Validate one decoded payload. Does not evaluate scripts or decompress assets."""
+    return _validate(pkg)
+
+
+def _validate(pkg, checked=None):
     require(isinstance(pkg, dict), "expected payload object")
     version = structure(pkg)
     deck = pkg["deck"]
-    assets = check_assets(pkg["assets"])
+    assets = check_assets(pkg["assets"]) if checked is None else checked
+    referenced = set()
     motion = catalogue("motion")
     deps = 0
 
     def resolve(digest, mime=None):
+        referenced.add(digest)
         require(digest in assets, f"missing asset {digest}")
         require(mime is None or assets[digest][0] == mime, "wrong asset MIME type")
         return assets[digest][1]
@@ -295,6 +457,7 @@ def validate(pkg):
                     resolve(obj[field])
             if "dependencies" in obj:
                 check_locks(obj["dependencies"], assets)
+                referenced.update(ref["asset"] for ref in obj["dependencies"])
                 deps += len(obj["dependencies"])
             if "entryAction" in obj and obj["type"] == "component":
                 require(obj["entryAction"] in obj.get("actions", []), "unknown entryAction")
@@ -314,6 +477,8 @@ def validate(pkg):
             if "pptMotion" in step:
                 check_motion(step["pptMotion"])
     require((deps > 0) == (version == "classpage/2"), "dependency/version mismatch")
+    if checked is not None:
+        require(referenced == assets.keys(), "unreferenced native asset")
     return {"format": version, "slides": len(deck["slides"]), "assets": len(assets),
             "libraryReferences": deps, "boards": len(deck.get("boards", []))}
 
@@ -326,14 +491,14 @@ def main():
     failed = False
     for path in args.files:
         try:
-            rec = {"file": str(path), **validate(load_file(path)), "valid": True}
-        except (ValueError, OSError, RecursionError, OverflowError) as err:
+            rec = {"file": str(path), **inspect_file(path), "valid": True}
+        except (ValueError, OSError, RecursionError, OverflowError, KeyError, TypeError, IndexError) as err:
             rec = {"file": str(path), "valid": False, "error": str(err)[:240]}
             failed = True
         if args.json:
             print(json.dumps(rec))
         elif rec["valid"]:
-            print(f"OK {path} ({rec['format']}, {rec['slides']} slides, {rec['assets']} assets)")
+            print(f"OK {path} ({rec['container']}, {rec['format']}, {rec['slides']} slides, {rec['assets']} assets)")
         else:
             print(f"FAIL {path}: {rec['error']}", file=sys.stderr)
     return int(failed)

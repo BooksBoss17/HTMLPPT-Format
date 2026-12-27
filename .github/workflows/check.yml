@@ -23,4 +23,4 @@ jobs:
       - name: Check schemas, examples and test vectors
         run: |
           "$RUNNER_TEMP/htmlppt-env/bin/python" -B -m unittest discover -s validation -v
-          "$RUNNER_TEMP/htmlppt-env/bin/python" -B validation/validate.py examples/*.htmlppt examples/minimal-deck.json validation/valid/*.json
+          "$RUNNER_TEMP/htmlppt-env/bin/python" -B validation/validate.py examples/*.htmlppt examples/native/*.htmlppt examples/*.html examples/minimal-deck.json validation/valid/*.json

@@ -1,29 +1,37 @@
 # HTMLPPT Open Format
 
-[简体中文](README.zh-CN.md) · [Specification](SPECIFICATION.md) · [Download draft 3](https://github.com/BooksBoss17/HTMLPPT-Format/releases/download/v1.0.0-draft.3/HTMLPPT-Format-1.0.0-draft.3.zip) · [What changed](CHANGELOG.md)
+[简体中文](README.zh-CN.md) · [Specification](SPECIFICATION.md) · [Download draft 4](https://github.com/BooksBoss17/HTMLPPT-Format/releases/download/v1.0.0-draft.4/HTMLPPT-Format-1.0.0-draft.4.zip) · [What changed](CHANGELOG.md)
 
-**One file for editing and playback.** HTMLPPT keeps slide data, media, interactive components and a player in a single HTML document. Extract the JSON to edit a chart or an equation. Open a trusted copy as `.html` to present it offline.
+**Choose a working file or an offline presentation.** The same editable slide model travels in two containers. Keye 1.26.36 opens both. An earlier editor needs an HTML export and support for the document features it uses.
+
+| Goal | File | Read it with |
+| --- | --- | --- |
+| Edit in Keye 1.26.36+ | [Native HTMLPPT](examples/native/interactive.htmlppt) | ZIP32 manifest, deck and original assets |
+| Present in a browser | [Offline HTML](examples/interactive.html) | A standalone local player with embedded data |
+| Read a historical document | [Legacy HTMLPPT](examples/interactive.htmlppt) | UTF-8 HTML with an inline JSON payload |
+
+Read the [native and legacy compatibility guide](specifications/native.md). Changing the extension cannot convert a binary working file to HTML.
 
 This repository publishes the draft, schemas, examples and a local validator for independent implementations. You can build a reader or writer without an account, a running Keye application or a hosted service.
 
-> **Technical draft 3** · Reference snapshot [Keye 1.22.7](https://github.com/BooksBoss17/Keye/tree/44d6ba496ca86acd4d768334f85a822083803edf) · GitHub account [BooksBoss17](https://github.com/BooksBoss17)
+> **Technical draft 4** · Reference snapshot [Keye 1.26.36](https://github.com/BooksBoss17/Keye/tree/623f991a24b7876094ce879e8d7425d5cfda3692) · GitHub account [BooksBoss17](https://github.com/BooksBoss17)
 >
 > The draft is implementation-derived. Independent interoperability remains [unverified](CONFORMANCE.md).
 
 ## Try a file
 
-Download and extract the release. Open [the examples folder](examples/README.md) and copy `interactive.htmlppt` to `interactive.html`. Move the slider from 80 to 120. The displayed product changes from 960 to 1440. Try the [rotating cube](examples/three-dimensional.htmlppt) offline to see a component use the embedded Three.js library.
+Download the release ZIP and open the included `examples/interactive.html`. Move the slider from 80 to 120. The product changes from 960 to 1440. Open [the matching working file](examples/native/interactive.htmlppt) in Keye. The [cube](examples/three-dimensional.html) demonstrates a locked Three.js dependency offline.
 
 To inspect a file without running its scripts, use Python 3.10 or newer in the repository root.
 
 ```sh
 python -m pip install -r validation/requirements.txt
-python validation/validate.py examples/interactive.htmlppt examples/three-dimensional.htmlppt
+python validation/validate.py --json examples/native/interactive.htmlppt examples/interactive.html examples/three-dimensional.htmlppt
 ```
 
 ## Choose a schema
 
-Extract the inline `script#classpage-data` block. Decode it as JSON, read `deck.format` and apply the matching schema to the entire `{deck, assets}` object.
+Select the container from the leading bytes. Validate [the native manifest](schemas/keye-htmlppt-1.schema.json) for ZIP or extract the inline `script#classpage-data` from HTML. Read `deck.format` from the decoded document. Apply the matching schema to the logical `{deck, assets}` payload.
 
 | Document | When to write it | Examples |
 |---|---|---|

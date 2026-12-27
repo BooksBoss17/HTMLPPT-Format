@@ -1,5 +1,10 @@
 # Sources and legal references
 
+## Technical draft 4 · 2026-12-27
+
+Compare [Keye 1.26.36 format notes](https://github.com/BooksBoss17/Keye/blob/623f991a24b7876094ce879e8d7425d5cfda3692/FORMAT.md) and the [reference reader and writer](https://github.com/BooksBoss17/Keye/blob/623f991a24b7876094ce879e8d7425d5cfda3692/htmlppt.py). The validator operates independently. The original publication record and previous manifest remain historical records.
+
+
 ## Technical draft 3 · 2026-12-15
 
 The technical baseline is [Keye 1.22.7](https://github.com/BooksBoss17/Keye/tree/44d6ba496ca86acd4d768334f85a822083803edf). The [comparison with Keye 1.23.0](https://github.com/BooksBoss17/Keye/compare/44d6ba496ca86acd4d768334f85a822083803edf...54d36db336e8bdf74fb35a0ac09c23c5b7416016) leaves the following sources unchanged. The examples were also checked against 1.23.0.

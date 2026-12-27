@@ -4,6 +4,8 @@
 
 ## Resolve an asset
 
+For [native packages](native.md), look up the MIME type in the manifest and read the actual bytes from the named member. Skip the data URL decoding step. The exact reference set is mandatory for native files. The following procedure describes HTML and the logical JSON representation.
+
 1. Validate a non-empty reference as exactly 64 lowercase hexadecimal characters. Look up that string in the top-level `assets` map.
 2. Split at the first comma and check for `data:`, a supported media type and `;base64`. Decode standard base64 without applying URL decoding or a text encoding. A writer emits no whitespace.
 3. Hash the resulting nonempty bytes with SHA-256 and compare with the key. Reject a missing key or a digest mismatch. Never hash the textual data URL. Validate every supplied entry, including any unreferenced bytes.

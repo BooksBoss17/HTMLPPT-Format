@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/BooksBoss17/HTMLPPT-Format/raw/v1.0.0-draft.3/schemas/classpage-2.schema.json",
-  "title": "HTMLPPT classpage/2 payload (draft.3)",
+  "$id": "https://github.com/BooksBoss17/HTMLPPT-Format/raw/v1.0.0-draft.4/schemas/classpage-2.schema.json",
+  "title": "HTMLPPT classpage/2 payload (draft.4)",
   "description": "Validate decoded JSON. Check IDs, asset bytes, dependency closure and motion paths with validation/validate.py.",
   "type": "object",
   "required": [
@@ -291,7 +291,7 @@
         "html": {
           "type": "string",
           "minLength": 0,
-          "maxLength": 2000000
+          "maxLength": 16000000
         },
         "playbackMode": {
           "enum": [

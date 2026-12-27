@@ -1,29 +1,37 @@
 # HTMLPPT 开放文件格式
 
-[English](README.md) · [技术规范](SPECIFICATION.md) · [下载草案 3 完整包](https://github.com/BooksBoss17/HTMLPPT-Format/releases/download/v1.0.0-draft.3/HTMLPPT-Format-1.0.0-draft.3.zip) · [版本变化](CHANGELOG.md)
+[English](README.md) · [技术规范](SPECIFICATION.md) · [下载草案 4 完整包](https://github.com/BooksBoss17/HTMLPPT-Format/releases/download/v1.0.0-draft.4/HTMLPPT-Format-1.0.0-draft.4.zip) · [版本变化](CHANGELOG.md)
 
-**一份文件，既能继续编辑，也能离线放映。** HTMLPPT 把幻灯片数据、素材、交互组件和播放器保存在同一个 HTML 文件中。编辑器可以直接读取数据来改图表、公式和笔迹。把可信文稿另存为 `.html`，用浏览器就能播放。
+**继续编辑用 HTMLPPT，浏览器离线放映用 HTML。** 两种封装共享文稿模型。可页 1.26.36 起能读新旧工作文件。旧版客户端可接收导出的 HTML，仍需支持文稿用到的功能。
+
+| 用途 | 文件 | 内部结构 |
+| --- | --- | --- |
+| 在新版可页编辑 | [二进制 HTMLPPT](examples/native/interactive.htmlppt) | ZIP32 清单、文稿与素材原件 |
+| 在浏览器放映 | [离线 HTML](examples/interactive.html) | 网页内嵌数据、样式与播放器 |
+| 读取历史文件 | [文本 HTMLPPT](examples/interactive.htmlppt) | UTF-8 HTML 内含 JSON 数据 |
+
+参阅[中英对照的封装与兼容说明](specifications/native.md)。仅打开旧稿不会改写原件。编辑并保存为 HTMLPPT 将生成新版格式。需要保留旧格式时先另存副本，二进制文件不能直接改扩展名给浏览器使用。
 
 这里提供规范、两套 JSON Schema、可播放样例和独立校验工具。开发者可以自行实现读取器、播放器、编辑器和转换器，无需安装可页、注册账号或连接在线服务。
 
-> **技术草案 3** · 参考版本 [可页 1.22.7](https://github.com/BooksBoss17/Keye/tree/44d6ba496ca86acd4d768334f85a822083803edf) · GitHub 账号 [BooksBoss17](https://github.com/BooksBoss17)
+> **技术草案 4** · 参考版本 [可页 1.26.36](https://github.com/BooksBoss17/Keye/tree/623f991a24b7876094ce879e8d7425d5cfda3692) · GitHub 账号 [BooksBoss17](https://github.com/BooksBoss17)
 >
 > 本草案根据已发布实现整理，跨软件互操作能力仍待[独立验证](CONFORMANCE.md)。
 
 ## 先试一份文稿
 
-下载并解压完整包，在 [examples 目录](examples/README.md)里把 `interactive.htmlppt` 复制一份，改名为 `interactive.html`，用浏览器打开。将滑杆从 80 拖到 120，销售额会从 960 变为 1440。再试试[旋转立方体](examples/three-dimensional.htmlppt)，断网时也可以转动模型。
+下载、解压完整包，直接打开 `examples/interactive.html`，将滑杆从 80 拖到 120，销售额会从 960 变为 1440。用新版可页打开[同内容工作文件](examples/native/interactive.htmlppt)。[立方体网页](examples/three-dimensional.html)支持断网操作。
 
 如果只想检查文件，可以用 Python 3.10 或更高版本在仓库根目录执行以下命令。校验过程不会运行文稿里的脚本。
 
 ```sh
 python -m pip install -r validation/requirements.txt
-python validation/validate.py examples/interactive.htmlppt examples/three-dimensional.htmlppt
+python validation/validate.py --json examples/native/interactive.htmlppt examples/interactive.html examples/three-dimensional.htmlppt
 ```
 
 ## 如何选用文稿版本
 
-读取 `script#classpage-data` 中的 JSON，按 `deck.format` 选择 Schema。校验范围包括整个 `{deck, assets}` 对象。
+先检查文件头。二进制包读取[清单](schemas/keye-htmlppt-1.schema.json)及 `deck.json`，文本文件读取内嵌的 `script#classpage-data`。再按 `deck.format` 选择文稿 Schema。检查逻辑对象 `{deck, assets}` 的结构、资源和语义。
 
 | 文稿标识 | 写入条件 | 可播放样例 |
 |---|---|---|

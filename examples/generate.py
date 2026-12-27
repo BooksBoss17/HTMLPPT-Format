@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import io
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -216,8 +218,42 @@ def generate(path=None):
     yield "three-dimensional", emit(pkg, digest)
 
 
+def encode_json(obj):
+    return json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
+
+
+def native_example(html):
+    """Package the generator's own trusted fixture data, without running its HTML."""
+    match = re.search(rb"""<script[^>]*id=['"]classpage-data['"][^>]*>(.*?)</script>""", html, re.S)
+    if not match:
+        raise ValueError("missing example payload")
+    payload = json.loads(match[1])
+    data = encode_json(payload["deck"])
+    manifest = {"format": "keye-htmlppt/1", "deckSha256": hashlib.sha256(data).hexdigest(), "assets": {}}
+    members = {}
+    for digest, url in sorted(payload["assets"].items()):
+        header, body = url.split(",", 1)
+        raw = base64.b64decode(body, validate=True)
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError("example asset digest mismatch")
+        manifest["assets"][digest] = header[5:-7]
+        members["assets/" + digest] = raw
+    buf = io.BytesIO()
+    # STORE even the two small JSON records for identical bytes across zlib versions.
+    with zipfile.ZipFile(buf, "w", allowZip64=False) as out:
+        for name, raw in {"manifest.json": encode_json(manifest), "deck.json": data, **members}.items():
+            info = zipfile.ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            out.writestr(info, raw)
+    return buf.getvalue()
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--three-gzip", type=Path, help="Optional exact r160 gzip from the pinned catalogue")
+    (HERE / "native").mkdir(exist_ok=True)
     for name, raw in generate(cli.parse_args().three_gzip):
         (HERE / (name + ".htmlppt")).write_bytes(raw)
+        (HERE / (name + ".html")).write_bytes(raw)
+        (HERE / "native" / (name + ".htmlppt")).write_bytes(native_example(raw))

@@ -1,47 +1,60 @@
 # Current file manifest (SHA-256)
 
-File bytes on main after recording the publication of `v1.0.0-draft.3`. Paths are relative to the repository root. This file excludes itself. The [original manifest](MANIFEST-SHA256.md) retains the first publication paths.
+File bytes for the technical draft `v1.0.0-draft.4`. Paths are relative to the repository root. This file excludes itself. The [original manifest](MANIFEST-SHA256.md) retains the first publication paths.
 
 To verify a checkout or an extracted release, run `python validation/check_manifest.py`.
 
 | Path | SHA-256 |
 |---|---|
 | `.gitattributes` | `705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da` |
-| `.github/workflows/check.yml` | `2161cb4e47255c801a86cd35969520c6ad406cdfc985d739cd811e3ffdce3119` |
+| `.github/workflows/check.yml` | `8c633eb05a03fe872769dc1a71b65042bcc18e4e1aae754b77e2573e4a2c839f` |
 | `.gitignore` | `22bc478fc0eb97818e8c2efd9a6c8f9dce55490bdd8074a3f2b6b8653c5c12d5` |
-| `CHANGELOG.md` | `2cedf91785a233fcf8219f58b44884df421fbc6a6b95eb7a221e36a98874c733` |
-| `CONFORMANCE.md` | `bd790d4c925f6f19af6076f8756871c25fa625f8c20622ae8fd3d02565a1b8c7` |
+| `CHANGELOG.md` | `e4c25386653f586c52280be7d2a688ae1d2a63da24675355684de93507ffa70a` |
+| `CONFORMANCE.md` | `cf5b4b732dd4c664987c9f7006d927144c3bdf9ae872372de45a6e5cf67ee786` |
 | `DEFENSIVE-PUBLICATION-RECORD.md` | `9140f8a7629936aaada1a4abf5c340ae121ee458104903b9abc2dc8cf6fbfc1f` |
 | `LICENSE` | `d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744` |
 | `MANIFEST-SHA256.md` | `c24d84e715458b08876f3bf5a79762541166819443e268df97ac9cf5390bbfbd` |
 | `OPEN-FORMAT-POLICY.md` | `312969c5b58a30b3e78f36500e19294e6cc92f0db782f38a94bc7223cc65b2a7` |
-| `README.md` | `8dbbd6b418a51d6e9d1d274d880883d501c57d35253651f1a5d4392ac60050d2` |
-| `README.zh-CN.md` | `0b6548acf74dc284d39f687ddb361f84c6669f200c62173e79dfaa5395ed7525` |
-| `SOURCES.md` | `2a61f8c45e7830098931379dad5975a8920835cfbdeade40c85cb007f7d2e999` |
-| `SPECIFICATION.md` | `9ce943e543aa5d33ca0a6e088a1eea495665409762929c66ae480adbc7b793e4` |
+| `README.md` | `2e09d29ab4846f4e10dc11a8f7efda1fcd21eebdc35f634624728e57d1aee53e` |
+| `README.zh-CN.md` | `9f31acdd28a565bd1be5c5af627d496764da7ba7cf00e46e2f6b2f191c51c8c4` |
+| `SOURCES.md` | `d8f52b7b60c3f36d90485e7850100eec734fa03bab73ddd56fae043ca61cd28c` |
+| `SPECIFICATION.md` | `28abf8ec1c07f288714ee92a8a63f81e9da0ec0f21c3dec67ea5b8016d1cb262` |
 | `catalogues/motion.json` | `478669da1f89fe67d8b270ddf473fbdd459a51bcd61008d6e0c31e08d5cb9463` |
 | `catalogues/resources.json` | `f65d2bcada4ab2f76c7252bf26bd5389f28fafeee8daae7ebaacf54c52bb6fa0` |
 | `examples/LICENSE` | `d180757937b4302dfbb39cdf74caa34ff1e74f2b26d5a8c88581f3465d91dbbc` |
-| `examples/README.md` | `f246de6418daf785420ab1584a5930cbd3a53f521ee90febb265c9e45c1a79fb` |
+| `examples/README.md` | `53371a3fb0ac471767defceb128b84527a7e80e3b423ba6351ae7fdd124c56cf` |
 | `examples/THIRD_PARTY_NOTICES.txt` | `17362092ba56611aff83f1f9c20c85399abf57f2119a647b5b8ce749ebb9e2a5` |
+| `examples/chart.html` | `906a241948e3261ec7ef4b8da7cd40082cb62b2da2a08666455aa346cf67945c` |
 | `examples/chart.htmlppt` | `906a241948e3261ec7ef4b8da7cd40082cb62b2da2a08666455aa346cf67945c` |
-| `examples/generate.py` | `972e52e17cef412a25da66bfcb8c927c9943db696714229003636c9961dae231` |
+| `examples/generate.py` | `7356eef0384a4bffebfb49d8edc619a9d442a41fbd9d8b7c16390c1074d77a18` |
+| `examples/interactive.html` | `c37e1d1bffffe02007043453616a871230898222e11c77df04dc12f21b8934cd` |
 | `examples/interactive.htmlppt` | `c37e1d1bffffe02007043453616a871230898222e11c77df04dc12f21b8934cd` |
+| `examples/mathematics.html` | `2c84b50839a6d273112301e5df991390485407a256cbd6b498c7649edd2c9746` |
 | `examples/mathematics.htmlppt` | `2c84b50839a6d273112301e5df991390485407a256cbd6b498c7649edd2c9746` |
 | `examples/minimal-deck.json` | `f96b2dad074eae6f0e295c67a9b8a3d970bdd5aff7800854cf6408435d609b99` |
+| `examples/minimal.html` | `56deaded7b50d459862fd741724b413ecebbae068e2b546b9a6263abcd7fe751` |
 | `examples/minimal.htmlppt` | `56deaded7b50d459862fd741724b413ecebbae068e2b546b9a6263abcd7fe751` |
+| `examples/native-manifest.json` | `ba3ed4e40d72212b8fc28e05487dbd5b6888b8cd87d199cfc19efb42fd11f3f4` |
+| `examples/native/chart.htmlppt` | `2f6cfc8551cfe35f081efbf35d22f432b767abaef1b4317d896602284f5db17d` |
+| `examples/native/interactive.htmlppt` | `ad7be2800e5f07431d685eb0726bbdc7455caac532d4d64771e92ccceaa95937` |
+| `examples/native/mathematics.htmlppt` | `73c5c802fe7699cbe7f4010a52789e71fcb8864781d2225c0c6801738c8811b4` |
+| `examples/native/minimal.htmlppt` | `fe38e71d3ba8f5b6c3afa750315d5d59dc968249bba115130bde9c90de6ae0c3` |
+| `examples/native/three-dimensional.htmlppt` | `1af7e26553ed4ee29854bf208232056d2b67112337a6c52b64049461e29b55dc` |
+| `examples/three-dimensional.html` | `91a88758d49c7781ab281dbe6b586de404f3bb5c00ee3a82b6390856e0ca467e` |
 | `examples/three-dimensional.htmlppt` | `91a88758d49c7781ab281dbe6b586de404f3bb5c00ee3a82b6390856e0ca467e` |
-| `schemas/classpage-1.schema.json` | `e1b087fcb607942542977f51aa625fc600322d08ec9669aafd045e9504cb121c` |
-| `schemas/classpage-2.schema.json` | `822ae4626286b819740f8536f33f076b74ca7cdbc52cb82d19c7f6d360322f99` |
-| `specifications/assets.md` | `4dd27251972f1fa000fdaf690f053d76d9cf41aeb95661ef7d11085edb9b6ac0` |
-| `specifications/components.md` | `fb99e28d016f1951bfe50eb1fd05121f934b86199c8c5d938cf8c9ee5bf3bf13` |
+| `schemas/classpage-1.schema.json` | `76676f209e5639a6f0c8669c964e28ffeab93440d60682ef0da57b780a055b93` |
+| `schemas/classpage-2.schema.json` | `075fd1b45beff7220d91ba74374f81e116f06400c83e1818814a7fb20a090b2f` |
+| `schemas/keye-htmlppt-1.schema.json` | `abe8ec6db1ec536df5ee05bc896c4c84ae74f153d46d511486535523875bed5f` |
+| `specifications/assets.md` | `03ecd124fbb8787be414c27dc14c9e19fdbea8f4936df3db512912f3c779a4ef` |
+| `specifications/components.md` | `a1982665532d952c814c7c83eee389c3e70240ae0a0ab1cb1c544b457ba4d9fb` |
 | `specifications/ink-and-boards.md` | `f498674dedce3a807a0bc8bfb534186007f3995fc3047c86df455777a55e3302` |
 | `specifications/motion.md` | `a26bf2c9532a6803d48812cf197445313ad2c444e94313ec2eb7eedaf39fe827` |
-| `specifications/offline-libraries.md` | `e6e776e3d8a0279338746515439a0d6288ed0ea560251673c9012e2e32fa4191` |
-| `specifications/ppt-extensions.md` | `86810e516e33c456f5e18deccbb0d58905a1e98bd4d50133588b83453224e759` |
+| `specifications/native.md` | `35a1072a26b6d0c35812759c549fb426ce5f6f221296362e0c1eced7452682ef` |
+| `specifications/offline-libraries.md` | `7ee93b3b6dac5637e0d1e17d6626f49eb3299868069dff1001a19d611a8b5842` |
+| `specifications/ppt-extensions.md` | `3c7afcf112ee49e2c54e8603530e06fa4642338cc82b8ecbd4026d5b1b7ee984` |
 | `specifications/rich-text.md` | `1f28e7db405bcc21adf9c314e76c139be7a84f1b6851b2b7800408605d2a8f56` |
-| `validation/README.md` | `c201ffa28b641ad85477f1b5777a21ac650b15c58ee0da94b91310f6eec2b079` |
-| `validation/build_schemas.py` | `5e60bb52d048793ccd53d53a57f435e5a9bc4d4eedd41079731bb2230c4bb5c8` |
+| `validation/README.md` | `8b76341b85f7753705b5ed1406b7142fc785db6fd24021ef2912b98c550a7d46` |
+| `validation/build_schemas.py` | `75d7e2d2baf5448fe290b4adfef571a4301096676141f72bdc02694a5846d710` |
 | `validation/check_manifest.py` | `40a975113de155497a0fb63eff6a8cfb5e977633e9bb456efa04ee1cc7418c64` |
 | `validation/invalid/digest.json` | `6c5f62262ef05b4cb3631869470c21a1b4609fee596f58ff5ce1210f615960b4` |
 | `validation/invalid/duplicate-order.json` | `fb3be947e7b6a7b5a0d27cf2ba11383ca3b9b96c74c25b81ab96125d16f0da07` |
@@ -58,9 +71,10 @@ To verify a checkout or an extracted release, run `python validation/check_manif
 | `validation/invalid/v1-with-lock.json` | `9babb5e46c61fb23a168703f5ca7cdc3270dd9be62bc6272ae75e3d2388f30a0` |
 | `validation/requirements.txt` | `44ff0dc2f1e40311b8239e83146749ab9d9cee2a650e699f5464755d552ee20d` |
 | `validation/test_format.py` | `1e26aaf710ba8628758abccd896c4f67bffd0f69e5b88d088310addc4980d3fc` |
+| `validation/test_native.py` | `4f32c6a7e9964c69a95a071079782cfbf5dbd29f050c9c771e0a493d8bbb1b74` |
 | `validation/valid/board.json` | `7e430e98650b76b7bfce32d47b3851f22b5992a110b79161a1b11d65d0c2c216` |
 | `validation/valid/hybrid.json` | `5a8a2e7aff540507dc02b628539255d9e25a59b8acb55154ab3e4e6b18284cec` |
 | `validation/valid/path.json` | `9f8662aac96aa7b134804d6d6ea3f0a035b23eed625ed427c50e5ec1b000756a` |
 | `validation/valid/rich-text.json` | `e5536895d6a3592fe8b5097bf8b276919a9f97ccfe58072eca0fbeb826c86860` |
 | `validation/valid/web-page.json` | `0d76a43da2650dc24da889704cf12d7d04b2f0adab5478312aafdac8bbdb8cb9` |
-| `validation/validate.py` | `03414dccc72a3151313d89aa71d06fd952460980bd103320b3982d60a3dfb64c` |
+| `validation/validate.py` | `e9ddf6d2a0ecde331acf1fe9a1c564bae9ebc729070d1ee199240cf32e6b8f9a` |

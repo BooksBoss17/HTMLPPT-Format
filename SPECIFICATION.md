@@ -1,10 +1,10 @@
 # HTMLPPT Open Format Specification 1.0
 
-**Technical draft 3** · 15 December 2026 · [Keye 1.22.7 reference snapshot](https://github.com/BooksBoss17/Keye/tree/44d6ba496ca86acd4d768334f85a822083803edf)
+**Technical draft 4** · 27 December 2026 · [Keye 1.26.36 reference snapshot](https://github.com/BooksBoss17/Keye/tree/623f991a24b7876094ce879e8d7425d5cfda3692)
 
 ## 1. Scope and terminology
 
-HTMLPPT stores an editable presentation and a player in one HTML file. A reader can recover the complete presentation model without running the player. A player can run locally with the assets in the same file. The extension `.htmlppt` supports application association. Use `.html` for ordinary browser opening. Both carry the same bytes.
+HTMLPPT supports a native working file and a self-contained HTML presentation. Both use the same editable slide model. The native file delegates rendering to a compatible application. The HTML profile includes its player. Detect the container before choosing the document generation.
 
 **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and **MAY** indicate requirements, prohibitions, recommendations and options within this draft. Sections 2–11 and the linked chapters specify the interchange profile. Clearly marked reference behavior, tool limits and examples are informative. The prose governs where the schemas cannot express a rule. [Conformance](CONFORMANCE.md) separates claims for readers, players, writers and editors.
 
@@ -17,11 +17,13 @@ HTMLPPT stores an editable presentation and a player in one HTML file. A reader 
 
 The generation MUST match this table. A writer MUST omit empty dependency arrays. Only a component can carry dependencies. Adding the first lock selects `classpage/2`. Removing the last lock returns the next export to `classpage/1`. A reader MUST report an unknown generation or a generation mismatch before editing. It MUST NOT guess a version from a file name, a library string inside HTML or the presence of a binary asset.
 
-Either generation can carry web pages, interactive HTML, diagrams, rich text, equations, ink, boards and import metadata. A generation check alone gives no assurance that a player renders every feature. `v1.0.0-draft.3` identifies this publication. It never appears in `deck.format`.
+Either generation can carry web pages, interactive HTML, diagrams, rich text, equations, ink, boards and import metadata. A generation check alone gives no assurance that a player renders every feature. `v1.0.0-draft.4` identifies this publication. It never appears in `deck.format`.
 
 ## 2. Container structure
 
-An exchange file MUST be a UTF-8 HTML document with one inline data element of the following form, a presentation surface and a local player with its styles and code. The abbreviated snippet shows placement. See [minimal.htmlppt](examples/minimal.htmlppt) for a complete file.
+For a ZIP signature readers MUST follow the [native working file profile](specifications/native.md), including its version, limits and asset closure. A binary presentation uses `.htmlppt`. Reject malformed ZIP input. Detect legacy text independently of its `.htmlppt` or `.html` suffix. An extension change cannot convert a native file.
+
+The text profile MUST be a UTF-8 HTML document with one inline data element, a presentation surface and a local player with styles and code. See [minimal.html](examples/minimal.html).
 
 ```html
 <script id="classpage-data" type="application/json">
@@ -35,7 +37,7 @@ An importing reader MUST parse that element as inert data, without executing wra
 
 ## 3. Asset model
 
-Each key in `assets` MUST equal the 64 lowercase hexadecimal digits of SHA-256 over the original bytes after base64 decoding. Store the bytes once as `data:<media-type>;base64,<base64-data>`. Every non-empty reference MUST resolve inside this file. A reader checking portability MUST verify the digest and MUST NOT fill missing assets from a cache, companion folder or network request.
+Each key MUST be 64 lowercase hexadecimal digits of SHA-256 over the original asset. The native profile stores each asset in a ZIP member. The HTML profile stores the same bytes once as `data:<media-type>;base64,<base64-data>`. Every reference MUST resolve inside the file. Readers MUST NOT fill missing assets from a cache, companion folder or network request.
 
 [Assets and web pages](specifications/assets.md) defines the media types, reference locations and byte boundaries. [Offline libraries](specifications/offline-libraries.md) defines the additional identity, order and integrity checks for executable libraries.
 
@@ -142,7 +144,7 @@ A `morphKey` MAY match corresponding objects across adjacent slides. Use a disti
 
 ## 9. Delivery
 
-A single-file export includes the JSON payload, all referenced assets and the player. A Keye ZIP delivery can additionally contain page images such as `images/001.png`. An archive of this specification contains documentation, tools and examples. Neither kind of ZIP is itself an HTMLPPT presentation.
+Both profiles carry all referenced assets and the document. The HTML profile also carries the player. A Keye ZIP delivery can additionally contain page images such as `images/001.png`. An archive of this specification contains documentation, tools and examples. These two delivery archives are distinct from the native working file.
 
 ## 10. Validation
 

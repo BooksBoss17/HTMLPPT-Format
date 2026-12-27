@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-ID = "https://github.com/BooksBoss17/HTMLPPT-Format/raw/v1.0.0-draft.3/schemas/"
+ID = "https://github.com/BooksBoss17/HTMLPPT-Format/raw/v1.0.0-draft.4/schemas/"
 BOOL = {"type": "boolean"}
 POS = {"type": "number", "minimum": 0.01, "maximum": 100000}
 HEX = {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7}
@@ -96,7 +96,7 @@ def defs():
          "else": {"not": {"required": ["dependencies"]}}}
     ])
     component = record("html", {
-        "html": string(2000000), "playbackMode": enum("auto step interactive hybrid"),
+        "html": string(16000000), "playbackMode": enum("auto step interactive hybrid"),
         "localPlayback": enum("pause replay basic full"), "rememberState": BOOL,
         "entryAction": string(80, 1), "actions": seq(string(80, 1), 0, 128, uniqueItems=True),
         "parameters": {"type": "object", "maxProperties": 128, "propertyNames": string(80),
@@ -141,7 +141,7 @@ def build(generation):
               "additionalProperties": {"type": "string", "pattern": mime}}
     return {"$schema": "https://json-schema.org/draft/2020-12/schema",
             "$id": ID + f"classpage-{generation}.schema.json",
-            "title": f"HTMLPPT classpage/{generation} payload (draft.3)",
+            "title": f"HTMLPPT classpage/{generation} payload (draft.4)",
             "description": "Validate decoded JSON. Check IDs, asset bytes, dependency closure and motion paths with validation/validate.py.",
             **record("deck assets", {"deck": deck, "assets": assets}), "$defs": defs()}
 

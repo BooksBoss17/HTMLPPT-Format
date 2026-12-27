@@ -1,5 +1,13 @@
 # HTMLPPT specification changes
 
+## 1.0.0-draft.4 · 2026-12-27
+
+- Add native ZIP32 working files and an independent manifest schema alongside legacy HTML and offline browser exports.
+- Validate directory and local metadata, exact asset closure and streamed media hashes. Keep both document generations.
+- Add reproducible binary and HTML counterparts for the five original fixtures. Align the component source limit with Keye 1.26.36.
+- 新增二进制工作文件、双语兼容说明和检查器。保留全部旧样例，浏览器可直接打开配套 HTML。
+
+
 ## v1.0.0-draft.3 · 2026-12-15
 
 This technical draft documents two existing document generations. Older files without locked component libraries keep `classpage/1`.

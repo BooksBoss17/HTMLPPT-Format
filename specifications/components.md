@@ -4,7 +4,7 @@
 
 ## Stored fields
 
-A component is an element with `type` set to `component` and a self-contained `html` string of up to 2,000,000 characters. Its markup may include SVG, Canvas, WebGL or inline scripts. Preserve the common element geometry, even if only a poster can be shown.
+A component is an element with `type` set to `component` and a self-contained `html` string of up to 16,000,000 characters. Its markup may include SVG, Canvas, WebGL or inline scripts. Preserve the common element geometry, even if only a poster can be shown.
 
 | Optional member | Meaning |
 |---|---|
